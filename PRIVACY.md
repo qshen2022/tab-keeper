@@ -1,0 +1,45 @@
+# Privacy / 隐私
+
+tab-keeper has no server, no analytics and no ads. Its authors receive nothing.
+
+**What is sent, and to whom.** Only to OpenAI, and only when you group or split tabs, or after you turn on automatic placing:
+
+- when you group: titles and website names of the tabs in all your windows, except pinned tabs, tabs in groups you made yourself, and websites you left out;
+- when you split a group: the same for the tabs in that group;
+- when new tabs are placed automatically: the same for ungrouped tabs, plus the names of the groups tab-keeper made and the titles and website names of up to eight tabs from each.
+- in each case: the grouping rules you wrote in Settings, if any.
+
+Grouping by website sends nothing.
+
+For pages served by your own computer (`localhost`), the port number is sent too.
+
+Titles can be private, such as email subjects. Websites you leave out in Settings are never sent. Full addresses, page contents, files, Chrome's own pages, pinned tabs and incognito tabs are never sent.
+
+OpenAI handles this under [its own terms](https://openai.com/policies/terms-of-use/). On personal ChatGPT accounts it may use content to improve its models unless you turn that off in ChatGPT's settings.
+
+**What stays on your computer.** Saved tabs, settings, and the addresses of tabs you took out of a group are in Chrome's storage for this extension. Your ChatGPT email and sign-in tokens are in `~/Library/Application Support/tab-keeper/sign-in.json`, readable only by your user account. The extension never sees the tokens.
+
+**Deleting it.** Delete saved tabs in the Saved view. Removing the extension deletes everything it stored. `npm run remove` signs you out and deletes the sign-in file. You can also disconnect tab-keeper in ChatGPT's settings.
+
+---
+
+tab-keeper 没有服务器、统计或广告，作者收不到任何数据。
+
+**发什么、发给谁。** 只发给 OpenAI，而且只在你点分组或拆细时，或你开启自动安置之后：
+
+- 分组时：所有窗口里标签页的标题和网站名。固定的、在你自己建的组里的，以及你排除的网站除外；
+- 拆细时：那一组标签页的标题和网站名；
+- 自动安置时：未分组标签页的标题和网站名，加上 tab-keeper 建的组的名字，以及每组最多八个标签页的标题和网站名。
+- 以上每种情况：你在设置里写的分组规则（如果有）。
+
+按网站分组不发送任何内容。
+
+你自己电脑上的网页（`localhost`）还会带上端口号。
+
+标题可能含隐私，比如邮件主题。你在设置里排除的网站永远不会发出去。完整网址、页面内容、本机文件、Chrome 自己的页面、固定的标签页和无痕窗口都不会发送。
+
+OpenAI 按[它的条款](https://openai.com/policies/terms-of-use/)处理这些内容。个人 ChatGPT 账号的内容可能被用来改进模型，你可以在 ChatGPT 设置里关闭。
+
+**留在你电脑上的。** 存档、设置，以及你从组里拿出来的标签页网址，存在 Chrome 给这个插件的空间里。ChatGPT 邮箱和登录令牌存在 `~/Library/Application Support/tab-keeper/sign-in.json`，只有你的系统账户能读，插件看不到令牌。
+
+**怎么删除。** 在"存档"里删除单个或整组。卸载插件会删掉它存的全部内容。`npm run remove` 会退出登录并删掉登录文件。也可以在 ChatGPT 设置里断开 tab-keeper。

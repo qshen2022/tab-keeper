@@ -1,0 +1,712 @@
+{
+"1": {
+"task": "sell_condo",
+"accept": [
+"sell_condo"
+]
+},
+"2": {
+"task": "ambiguous",
+"accept": [
+"search_rank",
+"homepage_recs",
+"misc"
+]
+},
+"3": {
+"task": "ambiguous",
+"accept": [
+"search_rank",
+"homepage_recs",
+"misc"
+]
+},
+"4": {
+"task": "misc",
+"accept": [
+"misc",
+"sell_condo",
+"rent_house"
+]
+},
+"5": {
+"task": "ambiguous",
+"accept": [
+"search_rank",
+"homepage_recs",
+"hiring",
+"sell_condo",
+"rent_house",
+"hearing_aid",
+"headphones",
+"bread",
+"visa",
+"misc"
+]
+},
+"6": {
+"task": "homepage_recs",
+"accept": [
+"homepage_recs"
+]
+},
+"7": {
+"task": "search_rank",
+"accept": [
+"search_rank"
+]
+},
+"8": {
+"task": "misc",
+"accept": [
+"misc"
+]
+},
+"9": {
+"task": "misc",
+"accept": [
+"misc"
+]
+},
+"10": {
+"task": "homepage_recs",
+"accept": [
+"homepage_recs"
+]
+},
+"11": {
+"task": "bread",
+"accept": [
+"bread"
+]
+},
+"12": {
+"task": "search_rank",
+"accept": [
+"search_rank"
+]
+},
+"13": {
+"task": "hiring",
+"accept": [
+"hiring"
+]
+},
+"14": {
+"task": "homepage_recs",
+"accept": [
+"homepage_recs"
+]
+},
+"15": {
+"task": "search_rank",
+"accept": [
+"search_rank"
+]
+},
+"16": {
+"task": "ambiguous",
+"accept": [
+"search_rank",
+"homepage_recs",
+"hiring",
+"misc"
+]
+},
+"17": {
+"task": "ambiguous",
+"accept": [
+"search_rank",
+"homepage_recs",
+"hiring",
+"sell_condo",
+"rent_house",
+"hearing_aid",
+"headphones",
+"bread",
+"visa",
+"misc"
+]
+},
+"18": {
+"task": "search_rank",
+"accept": [
+"search_rank"
+]
+},
+"19": {
+"task": "rent_house",
+"accept": [
+"rent_house"
+]
+},
+"20": {
+"task": "hearing_aid",
+"accept": [
+"hearing_aid"
+]
+},
+"21": {
+"task": "rent_house",
+"accept": [
+"rent_house"
+]
+},
+"22": {
+"task": "search_rank",
+"accept": [
+"search_rank"
+]
+},
+"23": {
+"task": "hearing_aid",
+"accept": [
+"hearing_aid"
+]
+},
+"24": {
+"task": "hearing_aid",
+"accept": [
+"hearing_aid"
+]
+},
+"25": {
+"task": "bread",
+"accept": [
+"bread"
+]
+},
+"26": {
+"task": "misc",
+"accept": [
+"misc"
+]
+},
+"27": {
+"task": "sell_condo",
+"accept": [
+"sell_condo"
+]
+},
+"28": {
+"task": "misc",
+"accept": [
+"misc"
+]
+},
+"29": {
+"task": "misc",
+"accept": [
+"misc",
+"hiring"
+]
+},
+"30": {
+"task": "rent_house",
+"accept": [
+"rent_house"
+]
+},
+"31": {
+"task": "headphones",
+"accept": [
+"headphones"
+]
+},
+"32": {
+"task": "misc",
+"accept": [
+"misc"
+]
+},
+"33": {
+"task": "misc",
+"accept": [
+"misc"
+]
+},
+"34": {
+"task": "ambiguous",
+"accept": [
+"search_rank",
+"homepage_recs",
+"misc"
+]
+},
+"35": {
+"task": "bread",
+"accept": [
+"bread"
+]
+},
+"36": {
+"task": "sell_condo",
+"accept": [
+"sell_condo"
+]
+},
+"37": {
+"task": "rent_house",
+"accept": [
+"rent_house"
+]
+},
+"38": {
+"task": "homepage_recs",
+"accept": [
+"homepage_recs"
+]
+},
+"39": {
+"task": "search_rank",
+"accept": [
+"search_rank"
+]
+},
+"40": {
+"task": "visa",
+"accept": [
+"visa"
+]
+},
+"41": {
+"task": "misc",
+"accept": [
+"misc"
+]
+},
+"42": {
+"task": "misc",
+"accept": [
+"misc"
+]
+},
+"43": {
+"task": "search_rank",
+"accept": [
+"search_rank"
+]
+},
+"44": {
+"task": "hiring",
+"accept": [
+"hiring"
+]
+},
+"45": {
+"task": "visa",
+"accept": [
+"visa"
+]
+},
+"46": {
+"task": "headphones",
+"accept": [
+"headphones"
+]
+},
+"47": {
+"task": "headphones",
+"accept": [
+"headphones"
+]
+},
+"48": {
+"task": "ambiguous",
+"accept": [
+"sell_condo",
+"rent_house",
+"misc"
+]
+},
+"49": {
+"task": "homepage_recs",
+"accept": [
+"homepage_recs"
+]
+},
+"50": {
+"task": "misc",
+"accept": [
+"misc"
+]
+},
+"51": {
+"task": "headphones",
+"accept": [
+"headphones"
+]
+},
+"52": {
+"task": "ambiguous",
+"accept": [
+"hearing_aid",
+"visa",
+"misc"
+]
+},
+"53": {
+"task": "hiring",
+"accept": [
+"hiring"
+]
+},
+"54": {
+"task": "misc",
+"accept": [
+"misc"
+]
+},
+"55": {
+"task": "search_rank",
+"accept": [
+"search_rank"
+]
+},
+"56": {
+"task": "hearing_aid",
+"accept": [
+"hearing_aid"
+]
+},
+"57": {
+"task": "ambiguous",
+"accept": [
+"search_rank",
+"homepage_recs",
+"hiring",
+"sell_condo",
+"rent_house",
+"hearing_aid",
+"headphones",
+"bread",
+"visa",
+"misc"
+]
+},
+"58": {
+"task": "hiring",
+"accept": [
+"hiring"
+]
+},
+"59": {
+"task": "sell_condo",
+"accept": [
+"sell_condo"
+]
+},
+"60": {
+"task": "ambiguous",
+"accept": [
+"rent_house",
+"misc"
+]
+},
+"61": {
+"task": "sell_condo",
+"accept": [
+"sell_condo"
+]
+},
+"62": {
+"task": "visa",
+"accept": [
+"visa"
+]
+},
+"63": {
+"task": "hiring",
+"accept": [
+"hiring"
+]
+},
+"64": {
+"task": "ambiguous",
+"accept": [
+"misc",
+"rent_house",
+"sell_condo"
+]
+},
+"65": {
+"task": "headphones",
+"accept": [
+"headphones"
+]
+},
+"66": {
+"task": "visa",
+"accept": [
+"visa"
+]
+},
+"67": {
+"task": "misc",
+"accept": [
+"misc"
+]
+},
+"68": {
+"task": "misc",
+"accept": [
+"misc"
+]
+},
+"69": {
+"task": "hiring",
+"accept": [
+"hiring"
+]
+},
+"70": {
+"task": "ambiguous",
+"accept": [
+"sell_condo",
+"rent_house",
+"misc"
+]
+},
+"71": {
+"task": "ambiguous",
+"accept": [
+"search_rank",
+"homepage_recs",
+"misc"
+]
+},
+"72": {
+"task": "hiring",
+"accept": [
+"hiring"
+]
+},
+"73": {
+"task": "misc",
+"accept": [
+"misc"
+]
+},
+"74": {
+"task": "misc",
+"accept": [
+"misc"
+]
+},
+"75": {
+"task": "hearing_aid",
+"accept": [
+"hearing_aid"
+]
+},
+"76": {
+"task": "search_rank",
+"accept": [
+"search_rank"
+]
+},
+"77": {
+"task": "ambiguous",
+"accept": [
+"search_rank",
+"homepage_recs",
+"hiring",
+"sell_condo",
+"rent_house",
+"hearing_aid",
+"headphones",
+"bread",
+"visa",
+"misc"
+]
+},
+"78": {
+"task": "ambiguous",
+"accept": [
+"headphones",
+"hearing_aid",
+"bread",
+"misc"
+]
+},
+"79": {
+"task": "rent_house",
+"accept": [
+"rent_house"
+]
+},
+"80": {
+"task": "rent_house",
+"accept": [
+"rent_house"
+]
+},
+"81": {
+"task": "homepage_recs",
+"accept": [
+"homepage_recs"
+]
+},
+"82": {
+"task": "ambiguous",
+"accept": [
+"search_rank",
+"homepage_recs",
+"hiring",
+"misc"
+]
+},
+"83": {
+"task": "hearing_aid",
+"accept": [
+"hearing_aid"
+]
+},
+"84": {
+"task": "misc",
+"accept": [
+"misc",
+"bread"
+]
+},
+"85": {
+"task": "ambiguous",
+"accept": [
+"search_rank",
+"homepage_recs",
+"hiring",
+"sell_condo",
+"rent_house",
+"hearing_aid",
+"headphones",
+"bread",
+"visa",
+"misc"
+]
+},
+"86": {
+"task": "hearing_aid",
+"accept": [
+"hearing_aid"
+]
+},
+"87": {
+"task": "ambiguous",
+"accept": [
+"hearing_aid",
+"headphones",
+"misc"
+]
+},
+"88": {
+"task": "ambiguous",
+"accept": [
+"visa",
+"misc"
+]
+},
+"89": {
+"task": "sell_condo",
+"accept": [
+"sell_condo"
+]
+},
+"90": {
+"task": "misc",
+"accept": [
+"misc"
+]
+},
+"91": {
+"task": "bread",
+"accept": [
+"bread"
+]
+},
+"92": {
+"task": "sell_condo",
+"accept": [
+"sell_condo"
+]
+},
+"93": {
+"task": "ambiguous",
+"accept": [
+"search_rank",
+"homepage_recs",
+"misc"
+]
+},
+"94": {
+"task": "homepage_recs",
+"accept": [
+"homepage_recs"
+]
+},
+"95": {
+"task": "bread",
+"accept": [
+"bread"
+]
+},
+"96": {
+"task": "misc",
+"accept": [
+"misc",
+"sell_condo"
+]
+},
+"97": {
+"task": "bread",
+"accept": [
+"bread"
+]
+},
+"98": {
+"task": "ambiguous",
+"accept": [
+"headphones",
+"hearing_aid",
+"misc"
+]
+},
+"99": {
+"task": "ambiguous",
+"accept": [
+"search_rank",
+"homepage_recs",
+"hiring",
+"sell_condo",
+"rent_house",
+"hearing_aid",
+"headphones",
+"bread",
+"visa",
+"misc"
+]
+},
+"100": {
+"task": "rent_house",
+"accept": [
+"rent_house"
+]
+},
+"101": {
+"task": "homepage_recs",
+"accept": [
+"homepage_recs"
+]
+},
+"102": {
+"task": "hiring",
+"accept": [
+"hiring"
+]
+},
+"103": {
+"task": "visa",
+"accept": [
+"visa"
+]
+}
+}

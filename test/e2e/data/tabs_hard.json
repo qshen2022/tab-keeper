@@ -1,0 +1,517 @@
+[
+{
+"id": 1,
+"title": "HOA resale certificate request",
+"url": "https://portal.cwdmanagement.example/resale-certificate"
+},
+{
+"id": 2,
+"title": "Grafana - Home",
+"url": "https://grafana.larkspur.example/"
+},
+{
+"id": 3,
+"title": "Experiment readout (copy) - Google Docs",
+"url": "https://docs.google.com/document/d/1xPrEd/edit"
+},
+{
+"id": 4,
+"title": "Is a heat pump worth it in the PNW? : r/heatpumps",
+"url": "https://www.reddit.com/r/heatpumps/comments/1hpnw/"
+},
+{
+"id": 5,
+"title": "Sign in",
+"url": "https://accounts.google.com/v3/signin/identifier"
+},
+{
+"id": 6,
+"title": "[HOME-31] \"Because you viewed\" shows sold-out items - Jira",
+"url": "https://larkspur.atlassian.net/browse/HOME-31"
+},
+{
+"id": 7,
+"title": "nDCG@10 vs MRR: which to report? - Cross Validated",
+"url": "https://stats.stackexchange.com/questions/487013/"
+},
+{
+"id": 8,
+"title": "Premier League table - BBC Sport",
+"url": "https://www.bbc.com/sport/football/premier-league/table"
+},
+{
+"id": 9,
+"title": "王家卫电影配乐合集 - YouTube",
+"url": "https://www.youtube.com/watch?v=wKw0st11"
+},
+{
+"id": 10,
+"title": "Two-tower models for candidate generation - Eugene Yan",
+"url": "https://eugeneyan.com/writing/recsys-two-tower/"
+},
+{
+"id": 11,
+"title": "酸面团 起种 第 5 天 没动静 - 下厨房",
+"url": "https://www.xiachufang.com/question/1044721/"
+},
+{
+"id": 12,
+"title": "feat: add click features to ranker by deepa · Pull Request #2407",
+"url": "https://github.com/larkspur/web/pull/2407"
+},
+{
+"id": 13,
+"title": "Structured interviewing guide - re:Work",
+"url": "https://rework.withgoogle.com/guides/hiring-use-structured-interviewing/"
+},
+{
+"id": 14,
+"title": "feat(home): carousel lazy load by tomas · Pull Request #2399",
+"url": "https://github.com/larkspur/web/pull/2399"
+},
+{
+"id": 15,
+"title": "Zero-result queries (last 7d) - Amplitude",
+"url": "https://app.amplitude.com/analytics/larkspur/chart/zero-result-7d"
+},
+{
+"id": 16,
+"title": "#general - Slack",
+"url": "https://app.slack.com/client/T01LARK/C01GEN"
+},
+{
+"id": 17,
+"title": "Inbox (3) - linwrites@example.com",
+"url": "https://mail.google.com/mail/u/1/#inbox"
+},
+{
+"id": 18,
+"title": "query understanding 论文合集 - GitHub",
+"url": "https://github.com/awesome-ir/query-understanding-papers"
+},
+{
+"id": 19,
+"title": "Moving company quotes - Yelp",
+"url": "https://www.yelp.com/search?find_desc=movers&find_loc=Seattle"
+},
+{
+"id": 20,
+"title": "Audiogram explained: what the X and O mean",
+"url": "https://www.healthyhearing.com/report/52516-The-abc-s-of-audiograms"
+},
+{
+"id": 21,
+"title": "Shorewood High School boundary map",
+"url": "https://www.shorelineschools.org/boundaries"
+},
+{
+"id": 22,
+"title": "[SRCH-88] Synonyms for \"sofa/couch\" missing - Jira",
+"url": "https://larkspur.atlassian.net/browse/SRCH-88"
+},
+{
+"id": 23,
+"title": "老人助听器怎么选 单耳还是双耳 - 知乎",
+"url": "https://www.zhihu.com/question/27651180"
+},
+{
+"id": 24,
+"title": "Jabra Enhance Select 500 vs Costco - HearingTracker",
+"url": "https://www.hearingtracker.com/hearing-aids/jabra-enhance-select-500"
+},
+{
+"id": 25,
+"title": "Dutch oven vs baking steel : r/Breadit",
+"url": "https://www.reddit.com/r/Breadit/comments/1fdosv/"
+},
+{
+"id": 26,
+"title": "How to descale a Breville Barista Express - YouTube",
+"url": "https://www.youtube.com/watch?v=d3sc4L3"
+},
+{
+"id": 27,
+"title": "Interior painters, 700 sq ft before listing - Thumbtack",
+"url": "https://www.thumbtack.com/wa/seattle/interior-painting/"
+},
+{
+"id": 28,
+"title": "Seattle Kraken schedule - ESPN",
+"url": "https://www.espn.com/nhl/team/schedule/_/name/sea"
+},
+{
+"id": 29,
+"title": "Postgres 19 release notes",
+"url": "https://www.postgresql.org/docs/19/release-19.html"
+},
+{
+"id": 30,
+"title": "3 bd houses for rent in Shoreline - Zillow",
+"url": "https://www.zillow.com/shoreline-wa/rent-houses/"
+},
+{
+"id": 31,
+"title": "WH-1000XM6 hinge broke after 5 months : r/SonyHeadphones",
+"url": "https://www.reddit.com/r/SonyHeadphones/comments/1lqbrk/"
+},
+{
+"id": 32,
+"title": "2026 年度书单 - 豆瓣",
+"url": "https://book.douban.com/annual/2026/"
+},
+{
+"id": 33,
+"title": "Spotify - Deep Focus",
+"url": "https://open.spotify.com/playlist/37i9dQZF1DWZeKCadgRdKQ"
+},
+{
+"id": 34,
+"title": "Feature store 到底解决什么问题",
+"url": "https://zhuanlan.zhihu.com/p/488120077"
+},
+{
+"id": 35,
+"title": "King Arthur - No-Knead Crusty White Bread",
+"url": "https://www.kingarthurbaking.com/recipes/no-knead-crusty-white-bread-recipe"
+},
+{
+"id": 36,
+"title": "自住房出售 25 万免税 两年规则 - 一亩三分地",
+"url": "https://www.1point3acres.com/bbs/thread-1012233-1-1.html"
+},
+{
+"id": 37,
+"title": "西雅图 北边 租房 哪个区安静 - 小红书",
+"url": "https://www.xiaohongshu.com/explore/67ffe0a3000000001b02"
+},
+{
+"id": 38,
+"title": "推荐系统冷启动的几种做法 - 掘金",
+"url": "https://juejin.cn/post/7298812345670011111"
+},
+{
+"id": 39,
+"title": "Ranking v3 offline eval - Notion",
+"url": "https://www.notion.so/larkspur/Ranking-v3-offline-eval-41bd"
+},
+{
+"id": 40,
+"title": "USCIS - Case Status Online",
+"url": "https://egov.uscis.gov/"
+},
+{
+"id": 41,
+"title": "Costco gas hours near me",
+"url": "https://www.costco.com/warehouse-locations"
+},
+{
+"id": 42,
+"title": "Cute otter cam 🦦 LIVE - Monterey Bay Aquarium",
+"url": "https://www.montereybayaquarium.org/animals/live-cams/sea-otter-cam"
+},
+{
+"id": 43,
+"title": "#search-quality - Slack",
+"url": "https://app.slack.com/client/T01LARK/C04SRCHQ"
+},
+{
+"id": 44,
+"title": "Data Engineer - Job description (final?) - Google Docs",
+"url": "https://docs.google.com/document/d/1jDde/edit"
+},
+{
+"id": 45,
+"title": "I-539 | Application to Extend/Change Nonimmigrant Status",
+"url": "https://www.uscis.gov/i-539"
+},
+{
+"id": 46,
+"title": "Bose QuietComfort Ultra (2nd Gen) - Costco",
+"url": "https://www.costco.com/bose-quietcomfort-ultra.product.html"
+},
+{
+"id": 47,
+"title": "Amazon.com: Sony WH-1000XM6 Wireless Noise Canceling",
+"url": "https://www.amazon.com/dp/B0F3PT1VBL"
+},
+{
+"id": 48,
+"title": "Documents",
+"url": "https://app.docusign.com/documents"
+},
+{
+"id": 49,
+"title": "Carousel CTR by slot - Amplitude",
+"url": "https://app.amplitude.com/analytics/larkspur/chart/carousel-ctr"
+},
+{
+"id": 50,
+"title": "李飞飞最新访谈：空间智能 - 哔哩哔哩",
+"url": "https://www.bilibili.com/video/BV1sP4c3iNt/"
+},
+{
+"id": 51,
+"title": "降噪耳机 戴眼镜 夹头 - V2EX",
+"url": "https://www.v2ex.com/t/1120034"
+},
+{
+"id": 52,
+"title": "Mom & Dad - WhatsApp",
+"url": "https://web.whatsapp.com/"
+},
+{
+"id": 53,
+"title": "Interview loop: who asks what - Google Sheets",
+"url": "https://docs.google.com/spreadsheets/d/1lOOp/edit"
+},
+{
+"id": 54,
+"title": "怎么给猫剪指甲 - 小红书",
+"url": "https://www.xiaohongshu.com/explore/66d0c0de000000000f03"
+},
+{
+"id": 55,
+"title": "LightGBM LambdaRank parameters",
+"url": "https://lightgbm.readthedocs.io/en/latest/Parameters.html"
+},
+{
+"id": 56,
+"title": "Philips HearLink 9050 | Costco Hearing Aid Center",
+"url": "https://www.costco.com/hearing-aid-center.html"
+},
+{
+"id": 57,
+"title": "Scan_20261203.pdf - Google Drive",
+"url": "https://drive.google.com/file/d/1sCn1203/view"
+},
+{
+"id": 58,
+"title": "SQL 面试题 窗口函数 怎么考 - 牛客网",
+"url": "https://www.nowcoder.com/discuss/5567123"
+},
+{
+"id": 59,
+"title": "1 bed condos sold in Ballard last 90 days - Redfin",
+"url": "https://www.redfin.com/neighborhood/158/WA/Seattle/Ballard/recently-sold"
+},
+{
+"id": 60,
+"title": "404 Not Found",
+"url": "https://www.shorelineschools.org/calendar-2027"
+},
+{
+"id": 61,
+"title": "Seller closing cost calculator WA",
+"url": "https://www.redfin.com/guides/seller-closing-costs-washington"
+},
+{
+"id": 62,
+"title": "B2 延期 递交后还能待多久 - 一亩三分地",
+"url": "https://www.1point3acres.com/bbs/thread-998120-1-1.html"
+},
+{
+"id": 63,
+"title": "Re: Onsite availability next week? - Gmail",
+"url": "https://mail.google.com/mail/u/1/#inbox/FMfcgzQbOnsite"
+},
+{
+"id": 64,
+"title": "Seattle weather Saturday - Google Search",
+"url": "https://www.google.com/search?q=seattle+weather+saturday"
+},
+{
+"id": 65,
+"title": "Sony WH-1000XM6 vs Bose QC Ultra 2 - RTINGS.com",
+"url": "https://www.rtings.com/headphones/tools/compare/sony-wh-1000xm6-vs-bose-qc-ultra-2/"
+},
+{
+"id": 66,
+"title": "Cover letter for B2 extension sample - VisaJourney",
+"url": "https://www.visajourney.com/forums/topic/811220/"
+},
+{
+"id": 67,
+"title": "Show HN: I built a tiny Forth for the RP2350",
+"url": "https://news.ycombinator.com/item?id=46120034"
+},
+{
+"id": 68,
+"title": "NYT Connections hints Dec 11",
+"url": "https://www.nytimes.com/games/connections"
+},
+{
+"id": 69,
+"title": "Priyanka S. | LinkedIn",
+"url": "https://www.linkedin.com/in/priyanka-s-data/"
+},
+{
+"id": 70,
+"title": "Home",
+"url": "https://www.redfin.com/"
+},
+{
+"id": 71,
+"title": "Pull requests · larkspur/web",
+"url": "https://github.com/larkspur/web/pulls"
+},
+{
+"id": 72,
+"title": "levels.fyi - Data Engineer Seattle",
+"url": "https://www.levels.fyi/t/software-engineer/focus/data/locations/seattle"
+},
+{
+"id": 73,
+"title": "The best rain jackets of 2026 - Switchback Travel",
+"url": "https://www.switchbacktravel.com/best-rain-jackets"
+},
+{
+"id": 74,
+"title": "Advent of Code 2026 - Day 11",
+"url": "https://adventofcode.com/2026/day/11"
+},
+{
+"id": 75,
+"title": "Does Medicare cover hearing aids?",
+"url": "https://www.medicare.gov/coverage/hearing-aids"
+},
+{
+"id": 76,
+"title": "中文分词对电商搜索召回的影响 - 知乎",
+"url": "https://zhuanlan.zhihu.com/p/671120934"
+},
+{
+"id": 77,
+"title": "New chat - Claude",
+"url": "https://claude.ai/new"
+},
+{
+"id": 78,
+"title": "Your Orders",
+"url": "https://www.amazon.com/gp/css/order-history"
+},
+{
+"id": 79,
+"title": "Rental application - AppFolio",
+"url": "https://shorelinepm.appfolio.com/listings/rental_applications/new"
+},
+{
+"id": 80,
+"title": "USPS Change of Address",
+"url": "https://moversguide.usps.com/mgo/disclaimer"
+},
+{
+"id": 81,
+"title": "Homepage recs Q1 plan - Notion",
+"url": "https://www.notion.so/larkspur/Homepage-recs-Q1-plan-77ce"
+},
+{
+"id": 82,
+"title": "Weekly sync notes - Notion",
+"url": "https://www.notion.so/larkspur/Weekly-sync-notes-0a0a"
+},
+{
+"id": 83,
+"title": "爸听力报告.pdf - Google Drive",
+"url": "https://drive.google.com/file/d/1bAtInG/view"
+},
+{
+"id": 84,
+"title": "The cult of the $9 croissant - The New Yorker",
+"url": "https://www.newyorker.com/magazine/2026/11/30/croissant"
+},
+{
+"id": 85,
+"title": "DeepL Translate",
+"url": "https://www.deepl.com/translator"
+},
+{
+"id": 86,
+"title": "助听器 骨传导 区别 - 丁香医生",
+"url": "https://dxy.com/article/51377"
+},
+{
+"id": 87,
+"title": "Returns & Orders",
+"url": "https://www.costco.com/OrderStatusCmd"
+},
+{
+"id": 88,
+"title": "Fees",
+"url": "https://www.uscis.gov/g-1055"
+},
+{
+"id": 89,
+"title": "Listing agreement - DocuSign",
+"url": "https://app.docusign.com/documents/details/7711ab"
+},
+{
+"id": 90,
+"title": "Alaska Airlines - Mileage Plan",
+"url": "https://www.alaskaair.com/mileageplan"
+},
+{
+"id": 91,
+"title": "高筋粉 中筋粉 蛋白质含量 对照表",
+"url": "https://www.douban.com/note/830011245/"
+},
+{
+"id": 92,
+"title": "Staging worth it for a 1 bedroom? : r/RealEstate",
+"url": "https://www.reddit.com/r/RealEstate/comments/1gstag/"
+},
+{
+"id": 93,
+"title": "My open issues - Jira",
+"url": "https://larkspur.atlassian.net/issues/?filter=-1"
+},
+{
+"id": 94,
+"title": "Diversity re-ranking (MMR) without killing CTR",
+"url": "https://medium.com/@recsnotes/mmr-diversity-7d1e"
+},
+{
+"id": 95,
+"title": "Baker's percentage calculator",
+"url": "https://www.breadwise.example/calculator"
+},
+{
+"id": 96,
+"title": "How to fix a running toilet - This Old House",
+"url": "https://www.thisoldhouse.com/plumbing/fix-a-running-toilet"
+},
+{
+"id": 97,
+"title": "Why is my sourdough gummy? - The Perfect Loaf",
+"url": "https://www.theperfectloaf.com/why-is-my-sourdough-gummy/"
+},
+{
+"id": 98,
+"title": "Compare products",
+"url": "https://www.bestbuy.com/site/compare"
+},
+{
+"id": 99,
+"title": "Untitled spreadsheet - Google Sheets",
+"url": "https://docs.google.com/spreadsheets/d/1uNtS/edit"
+},
+{
+"id": 100,
+"title": "Can landlord ask for first, last and deposit in WA?",
+"url": "https://www.washingtonlawhelp.org/resource/deposits"
+},
+{
+"id": 101,
+"title": "Home / Recs module - Figma",
+"url": "https://www.figma.com/design/7Hm2/Home-Recs"
+},
+{
+"id": 102,
+"title": "Greenhouse - Candidates (12)",
+"url": "https://larkspur.greenhouse.io/people?job=5520"
+},
+{
+"id": 103,
+"title": "Passport photo 2x2 inch online tool",
+"url": "https://www.idphoto4you.example/us-2x2"
+}
+]

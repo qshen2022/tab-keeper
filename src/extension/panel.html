@@ -1,0 +1,55 @@
+<!doctype html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width">
+<title>tab-keeper</title>
+<link rel="stylesheet" href="panel.css">
+<script type="module" src="panel.js"></script>
+</head>
+<body>
+<header>
+  <label id="search"><svg class="glyph" viewBox="0 0 20 20" aria-hidden="true"><path d="M13.5 13.5 17 17M9 14.5a5.5 5.5 0 1 1 0-11 5.5 5.5 0 0 1 0 11Z"/></svg><input id="query" type="search" autocomplete="off" spellcheck="false" data-t-label="search"></label>
+  <button id="open-settings" class="tool square" data-t-label="settings"><svg class="glyph" viewBox="0 0 20 20" aria-hidden="true"><path d="M3 6h7m4 0h3M3 14h3m4 0h7"/><circle cx="12" cy="6" r="2"/><circle cx="8" cy="14" r="2"/></svg></button>
+</header>
+<nav id="views">
+  <button id="view-open" aria-pressed="true"></button>
+  <button id="view-saved" aria-pressed="false"></button>
+</nav>
+<main id="main"></main>
+
+<section id="settings" hidden>
+  <button id="close-settings" class="link" data-t="back"></button>
+  <h2 data-t="account"></h2>
+  <div id="account"></div>
+  <div class="field"><h2 data-t="language"></h2>
+  <select id="language" data-t-label="language"></select></div>
+  <h2 data-t="auto_title"></h2>
+  <label class="check"><input id="auto" type="checkbox"><span data-t="auto_text"></span></label>
+  <h2 data-t="shortcut_title"></h2>
+  <div id="shortcut" class="row"></div>
+  <h2 data-t="hide_title"></h2>
+  <label class="check"><input id="hide" type="checkbox"><span data-t="hide_text"></span></label>
+  <h2 data-t="excluded_title"></h2>
+  <p data-t="excluded_text"></p>
+  <form id="exclude"><input id="exclude-site" type="text" autocomplete="off" spellcheck="false" placeholder="mail.google.com" data-t-label="excluded_title"><button data-t="excluded_add"></button></form>
+  <p id="exclude-error" class="bad" role="alert"></p>
+  <ul id="excluded"></ul>
+  <details id="advanced">
+    <summary data-t="advanced"></summary>
+    <p class="quiet" data-t="advanced_text"></p>
+    <div class="field"><h2 data-t="by"></h2><select id="by" data-t-label="by"></select></div>
+    <div class="field"><h2 data-t="size"></h2><select id="size" data-t-label="size"></select></div>
+    <div class="field"><h2 data-t="rules"></h2><p class="quiet" data-t="rules_text"></p><textarea id="rules" rows="6" data-t-label="rules"></textarea></div>
+    <div class="field"><h2 data-t="model"></h2><select id="model" data-t-label="model"></select></div>
+  </details>
+</section>
+
+<dialog id="welcome">
+  <h2 data-t="welcome_title"></h2>
+  <p data-t="welcome_text"></p>
+  <p><a href="https://chatgpt.com/settings/usage" target="_blank" data-t="manage_usage"></a></p>
+  <form method="dialog"><button class="primary" data-t="got_it"></button></form>
+</dialog>
+</body>
+</html>

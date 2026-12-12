@@ -1,0 +1,29 @@
+{
+  "name": "tab-keeper",
+  "version": "0.1.0",
+  "private": true,
+  "license": "MIT",
+  "type": "module",
+  "description": "Chrome extension that groups tabs by task, finds duplicates, searches and archives them.",
+  "engines": {
+    "node": ">=22.18"
+  },
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "check": "tsc --noEmit",
+    "test": "node --test 'test/*.test.ts'",
+    "e2e": "node test/e2e/run.mjs",
+    "setup": "npm install --no-fund --no-audit && npm run build && node scripts/install.mjs",
+    "remove": "node scripts/uninstall.mjs"
+  },
+  "dependencies": {
+    "jose": "^6.3.1"
+  },
+  "devDependencies": {
+    "@types/chrome": "^0.3.10",
+    "@types/node": "^26.6.12",
+    "esbuild": "^0.28.2",
+    "playwright": "^1.59.1",
+    "typescript": "^7.0.2"
+  }
+}

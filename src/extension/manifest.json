@@ -1,0 +1,16 @@
+{
+  "manifest_version": 3,
+  "name": "__MSG_name__",
+  "description": "__MSG_description__",
+  "version": "0.0.0",
+  "default_locale": "en",
+  "minimum_chrome_version": "126",
+  "key": "MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEA34tdfF46t3mWYQKqkH6l2mTriLqwKrr1dtb9/tVDHeja0aoz/IruVK50605qKMQCyo2+WJpekdLwCBWv4LeL1OMy+LSw4SRzeUoZkSSVjMq5Ge90kZ78gq7P/wddhTiTpAHc0ZEQOFHG3jnM4ud4FBstVtnEr76/SSOCwNn9vSKtUlAGo8IrE+F/KoYY2FhvJy0jiAvfhekaNAXActCqZbLolfKQCE5V0OxMRJMmvsN8OSovg5i2YO3sggxj9+uQbQil9SeMAvAogjqOeuGqnRXsJ1MjMqrrw7iZtlwuvKltlyZn7JYW4m/4jpxJfHuCys1ar5DizkfqFs/giVu2NQIDAQAB",
+  "permissions": ["tabs", "tabGroups", "storage", "unlimitedStorage", "alarms", "sidePanel", "favicon", "nativeMessaging"],
+  "incognito": "not_allowed",
+  "background": { "service_worker": "background.js", "type": "module" },
+  "side_panel": { "default_path": "panel.html" },
+  "action": { "default_title": "__MSG_name__", "default_icon": { "16": "icons/16.png", "32": "icons/32.png" } },
+  "icons": { "16": "icons/16.png", "32": "icons/32.png", "48": "icons/48.png", "128": "icons/128.png" },
+  "commands": { "_execute_action": { "suggested_key": { "default": "Ctrl+Shift+K", "mac": "Command+Shift+K" } } }
+}

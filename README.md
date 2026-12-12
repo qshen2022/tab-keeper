@@ -1,0 +1,67 @@
+# tab-keeper
+
+[中文](README.zh.md)
+
+A Chrome extension for people with too many tabs.
+
+<img src="docs/panel.png" alt="The tab-keeper side panel with tabs sorted into named groups" width="300" align="right">
+
+- **Groups tabs by what you are doing**, such as one trip or one project, not by website. Uses your own ChatGPT plan. No API key.
+- **Brings all windows into one** and folds the groups.
+- **Closes duplicates**, saving them first. Two Gmail messages never count as the same page.
+- **Searches** open and saved tabs together.
+- **Saves before closing.** Save a group, close it, and open it again later.
+
+Group names are in English unless you choose another language in Settings. Under Advanced you can change what tabs are grouped by and how big groups are, or write your own rules, such as "keep each client separate".
+
+One click on **Group** does all of this, and one undo puts it all back, including the windows. Apart from duplicates, nothing is closed until you confirm it. Without ChatGPT, everything except grouping by task still works.
+
+## Install (macOS, Chrome 126 or later)
+
+You need [Node.js](https://nodejs.org) 22.18 or later. In Terminal, run:
+
+```sh
+git clone https://github.com/qshen2022/tab-keeper.git
+cd tab-keeper
+npm run setup
+```
+
+Then open `chrome://extensions`, turn on **Developer mode**, choose **Load unpacked**, and pick `dist/extension`. Click the tab-keeper icon, or press Cmd+Shift+K. If another extension already uses Cmd+Shift+K, choose a different one in `chrome://extensions/shortcuts`.
+
+`npm run setup` puts a small helper in `~/Library/Application Support/tab-keeper` and adds one file that lets Chrome start it. No admin rights needed. `npm run remove` signs you out and removes both.
+
+Why a helper? OpenAI sends the sign-in back to a program on your computer, and sign-in details must not be stored in a browser.
+
+## Privacy
+
+Grouping by task sends tab titles, website names and group names to OpenAI. Full addresses and page contents are never sent. You can leave out websites in Settings. See [PRIVACY.md](PRIVACY.md).
+
+## Limits
+
+- The archive keeps titles, addresses and groups. It does not keep page contents, half-filled forms or scroll position.
+- Removing the extension deletes the archive. Export it first.
+- Projects that look alike are sometimes mixed. You can split a group, undo, or write a rule. We have only measured this with made-up tabs; real tabs are messier.
+- macOS only for now.
+
+## Development
+
+```sh
+npm test         # logic, sign-in and API calls, against a fake OpenAI
+npm run e2e      # real Chrome with a throwaway profile and made-up tabs
+npm run e2e -- --installed-chrome   # the same in your own Chrome app, still with a throwaway profile
+npm run check    # types
+```
+
+The first end-to-end run may need `npx playwright install chromium`.
+
+`src/extension` is the extension, `src/host` the helper, and `src/shared` the messages and checks both use.
+
+### How grouping works
+
+1. The extension sends tab titles and website names to the helper, which asks OpenAI. The exact instructions are in [`src/host/prompt.ts`](src/host/prompt.ts).
+2. The model gets no tools, because titles are written by strangers. Its answer must match a fixed format, and both the helper and the extension check it.
+3. Only then do tabs move. If anything fails, the groups and windows stay as they were.
+
+The helper accepts five requests: status, sign in, sign out, list models and group tabs. It stops when each one is done.
+
+Not affiliated with or endorsed by OpenAI. [MIT](LICENSE).
