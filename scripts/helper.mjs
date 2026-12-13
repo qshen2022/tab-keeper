@@ -7,7 +7,7 @@ import { Store } from '../src/host/store.ts';
 import { appDir, manifestFile, NAME, register, startFile, unregister, windows } from './places.mjs';
 
 // Only these extensions may start the helper: the one built from this folder (its id comes from "key" in manifest.json), and the one in the Chrome Web Store.
-const EXTENSIONS = ['jalbnffgecgdomelgkolkhgoffbnjkbe'];
+const EXTENSIONS = ['jalbnffgecgdomelgkolkhgoffbnjkbe', 'mdklnpdkciekgaadhebdjmgnhndkfghc'];
 
 const missing = 'tab-keeper: Node.js was not found. Run the install command again.';
 const sh = s => `'${s.replaceAll("'", `'\\''`)}'`;
