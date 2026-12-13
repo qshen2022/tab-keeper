@@ -10,6 +10,8 @@ import { build } from 'esbuild';
 import { chromium } from 'playwright';
 import { fakeOpenAI } from '../fake-openai.ts';
 
+const windows = process.platform === 'win32';
+
 const root = path.join(import.meta.dirname, '../..'), data = path.join(import.meta.dirname, 'data');
 const shots = process.env.SHOTS;
 const load = f => JSON.parse(fs.readFileSync(path.join(data, f), 'utf8'));
@@ -34,12 +36,12 @@ const answer = ask => {
   return out;
 };
 
-const temp = fs.mkdtempSync(path.join(os.tmpdir(), 'tab-keeper-e2e-')), profile = path.join(temp, 'chrome'), appDir = path.join(temp, 'app dir');
+const temp = fs.mkdtempSync(path.join(os.tmpdir(), 'tab-keeper-e2e-')), profile = path.join(temp, 'chrome'), appDir = path.join(temp, 'app dir 100% & 助手');
 const ai = await fakeOpenAI({ answer });
 
 // Every website name leads to this one page server on this computer.
 const pem = f => path.join(temp, f);
-execFileSync('openssl', ['req', '-x509', '-newkey', 'rsa:2048', '-nodes', '-days', '2', '-subj', '/CN=test', '-keyout', pem('key.pem'), '-out', pem('cert.pem')], { stdio: 'ignore' });
+execFileSync(windows ? 'C:\\Program Files\\Git\\usr\\bin\\openssl.exe' : 'openssl', ['req', '-x509', '-newkey', 'rsa:2048', '-nodes', '-days', '2', '-subj', '/CN=test', '-keyout', pem('key.pem'), '-out', pem('cert.pem')], { stdio: 'ignore' });
 const web = https.createServer({ key: fs.readFileSync(pem('key.pem')), cert: fs.readFileSync(pem('cert.pem')) }, (req, res) => {
   res.writeHead(req.url === '/favicon.ico' ? 404 : 200, { 'content-type': 'text/html; charset=utf-8' });
   res.end(`<!doctype html><meta charset="utf-8"><script>document.title = ${JSON.stringify(titles).replaceAll('<', '\\u003c')}[location.href] ?? location.hostname</script>`);
@@ -48,12 +50,21 @@ await new Promise(ready => web.listen(0, '127.0.0.1', ready));
 execFileSync(process.execPath, [path.join(root, 'scripts/build.mjs')]);
 const extension = path.join(root, 'dist/extension');
 
+// Windows has one registry entry for all profiles, so this test borrows it and puts back what was there.
+const KEY = 'HKCU\\Software\\Google\\Chrome\\NativeMessagingHosts\\com.tabkeeper.helper';
+const reg = (...args) => { try { return execFileSync('reg', args, { encoding: 'utf8', stdio: 'pipe' }); } catch { return null; } };
+const mine = windows ? reg('query', KEY, '/ve')?.match(/REG_SZ\s+(.+?)\r?\n/)?.[1] ?? null : null;
+if (windows) reg('delete', KEY, '/f');
+const putBack = () => { if (windows) { if (mine) reg('add', KEY, '/ve', '/t', 'REG_SZ', '/d', mine, '/f'); else reg('delete', KEY, '/f'); } };
+process.on('exit', putBack);
+process.on('SIGINT', () => process.exit(1));
+
 const installed = process.argv.includes('--installed-chrome');   // test in the Chrome on this computer, still with a throwaway profile
 async function launch() {
   const ctx = await chromium.launchPersistentContext(profile, {
     channel: installed ? 'chrome' : 'chromium', ignoreDefaultArgs: installed ? ['--disable-extensions'] : [], headless: !process.env.HEADED, viewport: { width: 380, height: 900 },
     args: [...(installed ? ['--enable-unsafe-extension-debugging'] : [`--disable-extensions-except=${extension}`, `--load-extension=${extension}`]), `--host-resolver-rules=MAP * 127.0.0.1:${web.address().port}, EXCLUDE 127.0.0.1`, '--ignore-certificate-errors', '--lang=en-US', '--restore-last-session'],
-    env: { HOME: os.homedir(), USER: os.userInfo().username, TMPDIR: os.tmpdir(), PATH: '/usr/bin:/bin:/usr/sbin:/sbin' },
+    env: windows ? process.env : { HOME: os.homedir(), USER: os.userInfo().username, TMPDIR: os.tmpdir(), PATH: '/usr/bin:/bin:/usr/sbin:/sbin' },
   });
   if (installed && !ctx.serviceWorkers().length) {   // the Chrome people use ignores --load-extension, so load it the way the extensions page does
     const cdp = await ctx.browser().newBrowserCDPSession();
@@ -418,5 +429,5 @@ try {
   ai.close();
   web.closeAllConnections();
   web.close();
-  fs.rmSync(temp, { recursive: true, force: true });
+  fs.rmSync(temp, { recursive: true, force: true, maxRetries: 20, retryDelay: 200 });
 }

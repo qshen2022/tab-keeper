@@ -67,7 +67,7 @@
   "saved_badge": ["Saved", "存档"],
 
   "setup_title": ["Group tabs by task with ChatGPT", "用 ChatGPT 按事情分组"],
-  "setup_install": ["This needs a small helper program on your Mac. In the tab-keeper folder, run:", "需要在你的 Mac 上装一个小程序。在 tab-keeper 文件夹里运行："],
+  "setup_install": ["This needs a small helper program on your computer. In the tab-keeper folder, run:", "需要在你的电脑上装一个小程序。在 tab-keeper 文件夹里运行："],
   "setup_check": ["Check again", "重新检测"],
   "setup_works_without": ["Search, duplicates, saving and grouping by website work without it.", "不装也能用搜索、查重、存档和按网站分组。"],
   "copy": ["Copy", "复制"],

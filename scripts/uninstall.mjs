@@ -1,6 +1,6 @@
 // Signs out of ChatGPT, then removes everything the installer and the helper put on this computer.
 import fs from 'node:fs';
-import { appDir, manifestFile } from './places.mjs';
+import { appDir, manifestFile, startFile, unregister } from './places.mjs';
 
 if (fs.existsSync(`${appDir}/sign-in.json`)) {
   try {
@@ -10,7 +10,8 @@ if (fs.existsSync(`${appDir}/sign-in.json`)) {
     console.log('OpenAI did not confirm the sign-out. You can disconnect tab-keeper in ChatGPT settings.');
   }
 }
-for (const f of ['helper.mjs', 'start.sh', 'sign-in.json', 'refresh.lock']) fs.rmSync(`${appDir}/${f}`, { force: true });
-fs.rmSync(manifestFile, { force: true });
+unregister();
+for (const f of ['helper.mjs', 'sign-in.json', 'refresh.lock']) fs.rmSync(`${appDir}/${f}`, { force: true });
+for (const f of [startFile, manifestFile]) fs.rmSync(f, { force: true });
 try { fs.rmdirSync(appDir); } catch { /* not empty or already gone */ }
 console.log('Removed the helper. To remove the extension, open chrome://extensions. That also deletes your saved tabs, so export them first.');

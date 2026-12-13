@@ -9,6 +9,18 @@ type Contents = { hostId: string; account: Account | null };
 
 const LOCK_STALE_MS = 60_000;
 
+/** Windows refuses to replace, open or delete a file while another program, such as a virus scanner, has it open. That passes quickly. */
+async function patiently<T>(work: () => Promise<T>): Promise<T> {
+  for (let left = 40; ; left--) {
+    try {
+      return await work();
+    } catch (e) {
+      if (process.platform !== 'win32' || !left || !['EPERM', 'EACCES', 'EBUSY'].includes((e as NodeJS.ErrnoException).code ?? '')) throw e;
+      await new Promise(r => setTimeout(r, 50));
+    }
+  }
+}
+
 export class Store {
   readonly dir: string;
   private readonly file: string;
@@ -19,7 +31,7 @@ export class Store {
 
   async read(): Promise<Contents> {
     try {
-      return JSON.parse(await fs.readFile(this.file, 'utf8')) as Contents;
+      return JSON.parse(await patiently(() => fs.readFile(this.file, 'utf8'))) as Contents;
     } catch (e) {
       if ((e as NodeJS.ErrnoException).code !== 'ENOENT') throw e;
       const fresh: Contents = { hostId: `urn:uuid:${randomUUID()}`, account: null };
@@ -42,7 +54,7 @@ export class Store {
     } finally {
       await handle.close();
     }
-    await fs.rename(temp, this.file);
+    await patiently(() => fs.rename(temp, this.file));
   }
 
   /** One helper runs per Chrome profile. A refresh token works only once, so only one may refresh at a time. */
@@ -51,19 +63,19 @@ export class Store {
     const lock = path.join(this.dir, 'refresh.lock');
     for (;;) {
       try {
-        await (await fs.open(lock, 'wx', 0o600)).close();
+        await (await patiently(() => fs.open(lock, 'wx', 0o600))).close();
         break;
       } catch (e) {
         if ((e as NodeJS.ErrnoException).code !== 'EEXIST') throw e;
         const age = await fs.stat(lock).then(s => Date.now() - s.mtimeMs, () => 0);
-        if (age > LOCK_STALE_MS) await fs.rm(lock, { force: true });
+        if (age > LOCK_STALE_MS) await patiently(() => fs.rm(lock, { force: true }));
         else await new Promise(r => setTimeout(r, 100));
       }
     }
     try {
       return await work();
     } finally {
-      await fs.rm(lock, { force: true });
+      await patiently(() => fs.rm(lock, { force: true }));
     }
   }
 }

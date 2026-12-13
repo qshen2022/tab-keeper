@@ -50,7 +50,7 @@ test('signs in, groups tabs, and keeps every token away from the extension', asy
   assert.deepEqual(s.ai.seen.problems, []);
 
   const file = await s.saved();
-  assert.equal((await fs.stat(path.join(s.dir, 'sign-in.json'))).mode & 0o777, 0o600);
+  if (process.platform !== 'win32') assert.equal((await fs.stat(path.join(s.dir, 'sign-in.json'))).mode & 0o777, 0o600);   // Windows keeps the user's own folder private instead
   assert.deepEqual((await fs.readdir(s.dir)), ['sign-in.json']);   // no temporary files left behind
   const toExtension = JSON.stringify(s.all);
   for (const secret of [file.account.tokens.access, file.account.tokens.refresh]) assert.ok(secret && !toExtension.includes(secret));

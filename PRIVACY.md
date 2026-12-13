@@ -17,7 +17,7 @@ Titles can be private, such as email subjects. Websites you leave out in Setting
 
 OpenAI handles this under [its own terms](https://openai.com/policies/terms-of-use/). On personal ChatGPT accounts it may use content to improve its models unless you turn that off in ChatGPT's settings.
 
-**What stays on your computer.** Saved tabs, settings, and the addresses of tabs you took out of a group are in Chrome's storage for this extension. Your ChatGPT email and sign-in tokens are in `~/Library/Application Support/tab-keeper/sign-in.json`, readable only by your user account. The extension never sees the tokens.
+**What stays on your computer.** Saved tabs, settings, and the addresses of tabs you took out of a group are in Chrome's storage for this extension. Your ChatGPT email and sign-in tokens are in `~/Library/Application Support/tab-keeper/sign-in.json` (on Windows, `%LOCALAPPDATA%\tab-keeper\sign-in.json`), where other ordinary user accounts cannot read it. The extension never sees the tokens.
 
 **Deleting it.** Delete saved tabs in the Saved view. Removing the extension deletes everything it stored. `npm run remove` signs you out and deletes the sign-in file. You can also disconnect tab-keeper in ChatGPT's settings.
 
@@ -40,6 +40,6 @@ tab-keeper 没有服务器、统计或广告，作者收不到任何数据。
 
 OpenAI 按[它的条款](https://openai.com/policies/terms-of-use/)处理这些内容。个人 ChatGPT 账号的内容可能被用来改进模型，你可以在 ChatGPT 设置里关闭。
 
-**留在你电脑上的。** 存档、设置，以及你从组里拿出来的标签页网址，存在 Chrome 给这个插件的空间里。ChatGPT 邮箱和登录令牌存在 `~/Library/Application Support/tab-keeper/sign-in.json`，只有你的系统账户能读，插件看不到令牌。
+**留在你电脑上的。** 存档、设置，以及你从组里拿出来的标签页网址，存在 Chrome 给这个插件的空间里。ChatGPT 邮箱和登录令牌存在 `~/Library/Application Support/tab-keeper/sign-in.json`（Windows 上是 `%LOCALAPPDATA%\tab-keeper\sign-in.json`），其他普通账户读不到，插件看不到令牌。
 
 **怎么删除。** 在"存档"里删除单个或整组。卸载插件会删掉它存的全部内容。`npm run remove` 会退出登录并删掉登录文件。也可以在 ChatGPT 设置里断开 tab-keeper。
