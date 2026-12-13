@@ -16,23 +16,53 @@
 
 点一次 **Group** 就全部做完，点一次撤销就全部复原，包括原来的窗口。除了重复的，关闭标签页前一定先问你。不用 ChatGPT 时，除了按事情分组，其他功能照常可用。
 
-## 安装（macOS 或 Windows，Chrome 126 以上）
+## 安装
 
-需要 [Node.js](https://nodejs.org) 22.18 以上和 [Git](https://git-scm.com)。在终端（Windows 上用“命令提示符”）里运行：
+需要 Chrome 126 以上。
+
+<!-- store -->
+1. 下载代码。需要 [Git](https://git-scm.com) 和 [Node.js](https://nodejs.org) 22.18 以上：
+
+   ```sh
+   git clone https://github.com/qshen2022/tab-keeper.git
+   cd tab-keeper
+   npm install
+   npm run build
+   ```
+
+   打开 `chrome://extensions`，开启**开发者模式**，点**加载已解压的扩展程序**，选 `dist/extension`。
+2. 点 tab-keeper 图标，或按 Cmd+Shift+K（Windows 上是 Ctrl+Shift+K）。如果这个快捷键已被别的插件占用，到 `chrome://extensions/shortcuts` 换一个。
+3. 想按事情分组，就装[小程序](#小程序)并登录 ChatGPT。其他功能不装也能用。
+
+## 小程序
+
+用 ChatGPT 登录时，OpenAI 会把登录结果送回你电脑上的程序，而且登录信息不能存在浏览器里。所以按事情分组需要一个小程序，支持 macOS 和 Windows。
+
+Mac 上，在“终端”里运行：
 
 ```sh
-git clone https://github.com/qshen2022/tab-keeper.git
-cd tab-keeper
-npm run setup
+curl -fsSL https://github.com/qshen2022/tab-keeper/releases/latest/download/install.sh | sh
 ```
 
-然后打开 `chrome://extensions`，开启**开发者模式**，点**加载已解压的扩展程序**，选 `dist/extension`。点 tab-keeper 图标或按 Cmd+Shift+K（Windows 上是 Ctrl+Shift+K）打开。如果这个快捷键已被别的插件占用，到 `chrome://extensions/shortcuts` 换一个。
+Windows 上，在 PowerShell 里运行：
 
-`npm run setup` 会在 `~/Library/Application Support/tab-keeper` （Windows 上是 `%LOCALAPPDATA%\tab-keeper`）放一个小程序，并告诉 Chrome 它在哪里：Mac 上加一个文件，Windows 上加一条注册表记录。不需要管理员权限。`npm run remove` 会退出登录并全部删掉。
+```powershell
+irm https://github.com/qshen2022/tab-keeper/releases/latest/download/install.ps1 | iex
+```
 
-更新时运行 `git pull`，再运行一次 `npm run setup`。
+**它做了什么。** 从 nodejs.org 下载 [Node.js](https://nodejs.org)，从本仓库的发布页下载小程序，核对无误后放进同一个文件夹：`~/Library/Application Support/tab-keeper`，Windows 上是 `%LOCALAPPDATA%\tab-keeper`。然后告诉 Chrome 小程序在哪里：Mac 上加一个文件，Windows 上加一条注册表记录。不需要管理员权限。小程序只在 tab-keeper 用到时运行，也只有 tab-keeper 能启动它。可以先看脚本：[install.sh](scripts/release/install.sh)、[install.ps1](scripts/release/install.ps1)。
 
-为什么需要小程序：OpenAI 的登录结果要送回你电脑上的程序，而且登录信息不能存在浏览器里。
+**更新：** 再运行一次同样的命令。
+
+**删除**（同时退出登录）：
+
+```sh
+curl -fsSL https://github.com/qshen2022/tab-keeper/releases/latest/download/install.sh | sh -s -- --remove
+```
+
+```powershell
+& ([scriptblock]::Create((irm https://github.com/qshen2022/tab-keeper/releases/latest/download/install.ps1))) -Remove
+```
 
 ## 隐私
 
@@ -43,6 +73,6 @@ npm run setup
 - 存档只有标题、网址和分组，没有页面内容、填了一半的表单和滚动位置。
 - 卸载插件会删掉存档，请先导出。
 - 很像的项目有时会混在一起。可以拆细、撤销，或自己写一条规则。目前只用编造的标签页测过，真实标签页更乱。
-- 目前只支持 macOS 和 Windows。
+- 按事情分组只支持 macOS 和 Windows。
 
-与 OpenAI 没有关联，也未获其背书。[MIT](LICENSE)。
+与 OpenAI 没有关联，也未获其背书。登录按钮上的 ChatGPT 标志属于 OpenAI，其余部分以 [MIT](LICENSE) 许可开源。

@@ -96,7 +96,7 @@ const step = name => console.log(`ok  ${name}`);
 try {
   // ---- Without the helper ----
   await open([...tabs.map(t => t.url), ...GMAIL, 'https://secret-bank.example/a']);
-  await panel.getByText('npm run setup').waitFor();
+  await panel.getByText(windows ? 'install.ps1' : 'install.sh').waitFor();
   await shot('1-no-helper');
   const first = await strip();
   assert.equal(first.length, 106);
@@ -417,7 +417,7 @@ try {
   execFileSync(process.execPath, [path.join(root, 'scripts/uninstall.mjs'), '--app-dir', path.join(temp, 'nowhere'), '--chrome-dir', profile]);
   await click('Back');
   await panel.evaluate(() => chrome.runtime.sendMessage({ do: 'refresh' }));
-  await panel.getByText('npm run setup').waitFor();
+  await panel.getByText(windows ? 'install.ps1' : 'install.sh').waitFor();
   step('uninstalling brings back the install instructions');
   assert.deepEqual(ai.seen.problems, []);
 } catch (e) {

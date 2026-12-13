@@ -24,8 +24,13 @@ button { border: 0; background: var(--field); border-radius: 9px; padding: 7px 1
 button:hover { background: color-mix(in srgb, var(--field), var(--text) 7%); }
 button:disabled { opacity: .45; cursor: default; }
 :focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; }
-button.primary, button.chatgpt { background: var(--ink); color: var(--on-ink); font-weight: 600; }
-button.primary:hover, button.chatgpt:hover { background: color-mix(in srgb, var(--ink), var(--bg) 16%); }
+button.primary { background: var(--ink); color: var(--on-ink); font-weight: 600; }
+/* OpenAI's own logo files and black or white button: https://developers.openai.com/siwc/website */
+button.chatgpt { display: inline-flex; align-items: center; gap: 8px; padding: 9px 15px; background: light-dark(#000, #fff); color: light-dark(#fff, #000); font-weight: 600; }
+button.chatgpt::before { content: ""; width: 18px; height: 18px; flex: none; background: url(icons/chatgpt-white.svg) center / contain no-repeat; }
+@media (prefers-color-scheme: dark) { button.chatgpt::before { background-image: url(icons/chatgpt-black.svg); } }
+button.chatgpt:hover { background: light-dark(#2a2a2a, #e6e6e6); }
+button.primary:hover { background: color-mix(in srgb, var(--ink), var(--bg) 16%); }
 button.link { background: none; padding: 2px 0; color: var(--accent); }
 button.sure { background: var(--bad); color: var(--bg); }
 button.tool { background: none; padding: 5px; line-height: 0; flex: none; color: var(--quiet); border-radius: 7px; }
@@ -63,6 +68,7 @@ main, #settings { padding: 12px; }
 .card { margin: 10px 0; padding: 14px; border-radius: 14px; background: var(--card); box-shadow: var(--shadow); }
 .card h2 { margin-top: 0; }
 .card .row { margin-top: 12px; }
+.card .row + p { margin-top: 10px; }
 .foot { margin: 16px 0 4px; text-align: center; font-size: 11.5px; color: var(--quiet); }
 
 .set { --tint: var(--color, var(--quiet)); margin-top: 8px; padding: 4px; border-radius: 14px; background: var(--card); box-shadow: var(--shadow); }

@@ -1,6 +1,6 @@
 {
   "name": "tab-keeper",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "private": true,
   "license": "MIT",
   "type": "module",
@@ -14,7 +14,8 @@
     "test": "node --test \"test/*.test.ts\"",
     "e2e": "node test/e2e/run.mjs",
     "setup": "npm install --no-fund --no-audit && npm run build && node scripts/install.mjs",
-    "remove": "node scripts/uninstall.mjs"
+    "remove": "node scripts/uninstall.mjs",
+    "release": "node scripts/release.mjs"
   },
   "dependencies": {
     "jose": "^6.3.1"

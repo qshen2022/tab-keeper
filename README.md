@@ -16,23 +16,53 @@ Group names are in English unless you choose another language in Settings. Under
 
 One click on **Group** does all of this, and one undo puts it all back, including the windows. Apart from duplicates, nothing is closed until you confirm it. Without ChatGPT, everything except grouping by task still works.
 
-## Install (macOS or Windows, Chrome 126 or later)
+## Install
 
-You need [Node.js](https://nodejs.org) 22.18 or later and [Git](https://git-scm.com). In Terminal (on Windows, Command Prompt), run:
+Chrome 126 or later.
+
+<!-- store -->
+1. Get the code. You need [Git](https://git-scm.com) and [Node.js](https://nodejs.org) 22.18 or later:
+
+   ```sh
+   git clone https://github.com/qshen2022/tab-keeper.git
+   cd tab-keeper
+   npm install
+   npm run build
+   ```
+
+   Open `chrome://extensions`, turn on **Developer mode**, choose **Load unpacked**, and pick `dist/extension`.
+2. Click the tab-keeper icon, or press Cmd+Shift+K (Ctrl+Shift+K on Windows). If another extension already uses that shortcut, choose a different one in `chrome://extensions/shortcuts`.
+3. To group by what you are doing, install [the helper](#the-helper) and sign in with ChatGPT. Everything else works without it.
+
+## The helper
+
+When you sign in with ChatGPT, OpenAI sends the sign-in to a program on your computer, and sign-in details must not be stored in a browser. So grouping by task needs a small helper, on macOS or Windows.
+
+On a Mac, run this in Terminal:
 
 ```sh
-git clone https://github.com/qshen2022/tab-keeper.git
-cd tab-keeper
-npm run setup
+curl -fsSL https://github.com/qshen2022/tab-keeper/releases/latest/download/install.sh | sh
 ```
 
-Then open `chrome://extensions`, turn on **Developer mode**, choose **Load unpacked**, and pick `dist/extension`. Click the tab-keeper icon, or press Cmd+Shift+K (Ctrl+Shift+K on Windows). If another extension already uses that shortcut, choose a different one in `chrome://extensions/shortcuts`.
+On Windows, run this in PowerShell:
 
-`npm run setup` puts a small helper in `~/Library/Application Support/tab-keeper` (on Windows, `%LOCALAPPDATA%\tab-keeper`) and tells Chrome where it is, with one file on a Mac or one registry entry on Windows. No admin rights needed. `npm run remove` signs you out and removes it all.
+```powershell
+irm https://github.com/qshen2022/tab-keeper/releases/latest/download/install.ps1 | iex
+```
 
-To update, run `git pull` and `npm run setup` again.
+**What it does.** It downloads [Node.js](https://nodejs.org) from nodejs.org and the helper from this repository's releases, checks both, and puts them in one folder: `~/Library/Application Support/tab-keeper`, or `%LOCALAPPDATA%\tab-keeper` on Windows. Then it tells Chrome where the helper is, with one file on a Mac or one registry entry on Windows. No admin rights needed. The helper runs only while tab-keeper uses it, and only tab-keeper may start it. You can read the scripts first: [install.sh](scripts/release/install.sh), [install.ps1](scripts/release/install.ps1).
 
-Why a helper? OpenAI sends the sign-in back to a program on your computer, and sign-in details must not be stored in a browser.
+**To update it,** run the same command again.
+
+**To remove it,** which also signs you out:
+
+```sh
+curl -fsSL https://github.com/qshen2022/tab-keeper/releases/latest/download/install.sh | sh -s -- --remove
+```
+
+```powershell
+& ([scriptblock]::Create((irm https://github.com/qshen2022/tab-keeper/releases/latest/download/install.ps1))) -Remove
+```
 
 ## Privacy
 
@@ -43,15 +73,18 @@ Grouping by task sends tab titles, website names and group names to OpenAI. Full
 - The archive keeps titles, addresses and groups. It does not keep page contents, half-filled forms or scroll position.
 - Removing the extension deletes the archive. Export it first.
 - Projects that look alike are sometimes mixed. You can split a group, undo, or write a rule. We have only measured this with made-up tabs; real tabs are messier.
-- macOS and Windows only.
+- Grouping by task needs macOS or Windows.
 
 ## Development
 
 ```sh
+npm run setup    # install what is needed, build, and install the helper from this folder
 npm test         # logic, sign-in and API calls, against a fake OpenAI
 npm run e2e      # real Chrome with a throwaway profile and made-up tabs
 npm run e2e -- --installed-chrome   # the same in your own Chrome app, still with a throwaway profile
 npm run check    # types
+npm run remove   # sign out and remove the helper
+npm run release  # make the release files and the Chrome Web Store package
 ```
 
 The first end-to-end run may need `npx playwright install chromium`.
@@ -66,4 +99,4 @@ The first end-to-end run may need `npx playwright install chromium`.
 
 The helper accepts five requests: status, sign in, sign out, list models and group tabs. It stops when each one is done.
 
-Not affiliated with or endorsed by OpenAI. [MIT](LICENSE).
+Not affiliated with or endorsed by OpenAI. The ChatGPT logo on the sign-in button belongs to OpenAI. Everything else is [MIT](LICENSE).

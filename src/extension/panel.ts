@@ -12,7 +12,13 @@ import type { Settings } from './state.ts';
 import { parseSite, shortSite, siteOf, spellKeys } from './urls.ts';
 
 const USAGE = 'https://chatgpt.com/settings/usage';
-const INSTALL = 'npm run setup';
+const RELEASE = 'https://github.com/qshen2022/tab-keeper/releases/latest/download';
+const INSTALL: Partial<Record<chrome.runtime.PlatformInfo['os'], { app: string; command: string }>> = {
+  mac: { app: 'Terminal', command: `curl -fsSL ${RELEASE}/install.sh | sh` },
+  win: { app: 'PowerShell', command: `irm ${RELEASE}/install.ps1 | iex` },
+};
+const ABOUT_HELPER = 'https://github.com/qshen2022/tab-keeper#the-helper';
+const install = INSTALL[(await chrome.runtime.getPlatformInfo()).os];
 const CONFIRM_MS = 5000;
 
 type Tab = chrome.tabs.Tab & { id: number };
@@ -225,10 +231,13 @@ const changeShortcut = (text: string) => button('shortcut', text, () => chrome.t
 
 function setupCard(state: 'unknown' | 'missing' | 'ready', status: { signedIn: boolean; email: string | null } | null): Child {
   if (state === 'unknown') return null;
-  if (state === 'missing') return h('div', { class: 'card' }, h('h2', {}, t('setup_title')), h('p', {}, t('setup_install')), h('code', {}, INSTALL),
+  if (state === 'missing' && !install) return h('div', { class: 'card' }, h('h2', {}, t('setup_title')), h('p', {}, t('setup_unsupported')), h('p', { class: 'quiet' }, t('setup_works_without')));
+  if (state === 'missing') return h('div', { class: 'card' }, h('h2', {}, t('setup_title')), h('p', {}, t('setup_why')),
+    h('p', {}, t('setup_install', install!.app)), h('code', {}, install!.command),
     h('div', { class: 'row' },
-      button('copy', t('copy'), async e => { await navigator.clipboard.writeText(INSTALL); (e.target as HTMLElement).textContent = t('copied'); }),
+      button('copy', t('copy'), async e => { await navigator.clipboard.writeText(install!.command); (e.target as HTMLElement).textContent = t('copied'); }, 'primary'),
       button('check', t('setup_check'), () => send({ do: 'refresh' }))),
+    h('p', { class: 'quiet' }, h('a', { href: ABOUT_HELPER, target: '_blank' }, t('setup_about'))),
     h('p', { class: 'quiet' }, t('setup_works_without')));
   const other = status?.email && button('other-account', t('use_other_account'), () => send({ do: 'sign-in', newAccount: true }), 'link');
   const main = (text: string) => button('sign-in', text, () => send({ do: 'sign-in', newAccount: false }), 'chatgpt', { 'data-oai-siwc-button': true });
@@ -241,7 +250,7 @@ function setupCard(state: 'unknown' | 'missing' | 'ready', status: { signedIn: b
 
 function savedView(saved: SavedSet[]): Child[] {
   if (!saved.length) return [h('p', {}, t('saved_empty')), h('p', { class: 'quiet' }, t('saved_note'))];
-  const day = new Intl.DateTimeFormat(undefined, { month: 'short', day: 'numeric', hour: 'numeric', minute: '2-digit' });
+  const day = new Intl.DateTimeFormat(undefined, { month: 'short', day: 'numeric' });
   return [
     h('div', { class: 'row' }, button('export', t('export'), () => exportAll(saved))),
     ...saved.map(set => section(set.id, {

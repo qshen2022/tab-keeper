@@ -67,7 +67,10 @@
   "saved_badge": ["Saved", "存档"],
 
   "setup_title": ["Group tabs by task with ChatGPT", "用 ChatGPT 按事情分组"],
-  "setup_install": ["This needs a small helper program on your computer. In the tab-keeper folder, run:", "需要在你的电脑上装一个小程序。在 tab-keeper 文件夹里运行："],
+  "setup_why": ["ChatGPT sends your sign-in to a program on your computer, not to a Chrome extension. So this needs a small helper.", "ChatGPT 的登录信息只能交给电脑上的程序，不能交给 Chrome 插件，所以需要装一个小程序。"],
+  "setup_install": ["Copy this command, open $1, paste it and press Enter:", "复制这行命令，打开 $1，粘贴后按回车："],
+  "setup_about": ["What this installs, and how to remove it", "会装什么，怎么删掉"],
+  "setup_unsupported": ["This works on macOS and Windows only.", "只支持 macOS 和 Windows。"],
   "setup_check": ["Check again", "重新检测"],
   "setup_works_without": ["Search, duplicates, saving and grouping by website work without it.", "不装也能用搜索、查重、存档和按网站分组。"],
   "copy": ["Copy", "复制"],

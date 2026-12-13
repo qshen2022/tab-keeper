@@ -19,7 +19,11 @@ OpenAI handles this under [its own terms](https://openai.com/policies/terms-of-u
 
 **What stays on your computer.** Saved tabs, settings, and the addresses of tabs you took out of a group are in Chrome's storage for this extension. Your ChatGPT email and sign-in tokens are in `~/Library/Application Support/tab-keeper/sign-in.json` (on Windows, `%LOCALAPPDATA%\tab-keeper\sign-in.json`), where other ordinary user accounts cannot read it. The extension never sees the tokens.
 
-**Deleting it.** Delete saved tabs in the Saved view. Removing the extension deletes everything it stored. `npm run remove` signs you out and deletes the sign-in file. You can also disconnect tab-keeper in ChatGPT's settings.
+**Deleting it.** Delete saved tabs in the Saved view. Removing the extension deletes everything it stored. [Removing the helper](README.md#the-helper) signs you out and deletes the sign-in file. You can also disconnect tab-keeper in ChatGPT's settings.
+
+**Limits on use.** Tab titles and website names are used only to group your tabs. They are not sold, not used for ads, and not read by the authors, who never receive them. The use of information received from Chrome APIs follows the [Chrome Web Store User Data Policy](https://developer.chrome.com/docs/webstore/program-policies/policies), including the Limited Use requirements.
+
+**Questions.** Open an issue at https://github.com/qshen2022/tab-keeper/issues
 
 ---
 
@@ -42,4 +46,8 @@ OpenAI 按[它的条款](https://openai.com/policies/terms-of-use/)处理这些�
 
 **留在你电脑上的。** 存档、设置，以及你从组里拿出来的标签页网址，存在 Chrome 给这个插件的空间里。ChatGPT 邮箱和登录令牌存在 `~/Library/Application Support/tab-keeper/sign-in.json`（Windows 上是 `%LOCALAPPDATA%\tab-keeper\sign-in.json`），其他普通账户读不到，插件看不到令牌。
 
-**怎么删除。** 在"存档"里删除单个或整组。卸载插件会删掉它存的全部内容。`npm run remove` 会退出登录并删掉登录文件。也可以在 ChatGPT 设置里断开 tab-keeper。
+**怎么删除。** 在"存档"里删除单个或整组。卸载插件会删掉它存的全部内容。[删除小程序](README.zh.md#小程序)会退出登录并删掉登录文件。也可以在 ChatGPT 设置里断开 tab-keeper。
+
+**用途限制。** 标签页标题和网站名只用来给你的标签页分组，不出售、不用于广告，作者也收不到、看不到。对从 Chrome 接口得到的信息的使用，遵守 [Chrome 应用商店用户数据政策](https://developer.chrome.com/docs/webstore/program-policies/policies)，包括其中的 Limited Use 要求。
+
+**有问题：** 在 https://github.com/qshen2022/tab-keeper/issues 提出。
