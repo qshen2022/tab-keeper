@@ -20,17 +20,7 @@
 
 需要 Chrome 126 以上。
 
-<!-- store -->
-1. 下载代码。需要 [Git](https://git-scm.com) 和 [Node.js](https://nodejs.org) 22.18 以上：
-
-   ```sh
-   git clone https://github.com/qshen2022/tab-keeper.git
-   cd tab-keeper
-   npm install
-   npm run build
-   ```
-
-   打开 `chrome://extensions`，开启**开发者模式**，点**加载已解压的扩展程序**，选 `dist/extension`。
+1. 从 [Chrome 应用商店](https://chromewebstore.google.com/detail/tab-keeper/mdklnpdkciekgaadhebdjmgnhndkfghc)安装 tab-keeper。
 2. 点 tab-keeper 图标，或按 Cmd+Shift+K（Windows 上是 Ctrl+Shift+K）。如果这个快捷键已被别的插件占用，到 `chrome://extensions/shortcuts` 换一个。
 3. 想按事情分组，就装[小程序](#小程序)并登录 ChatGPT。其他功能不装也能用。
 
@@ -74,5 +64,18 @@ curl -fsSL https://github.com/qshen2022/tab-keeper/releases/latest/download/inst
 - 卸载插件会删掉存档，请先导出。
 - 很像的项目有时会混在一起。可以拆细、撤销，或自己写一条规则。目前只用编造的标签页测过，真实标签页更乱。
 - 按事情分组只支持 macOS 和 Windows。
+
+## 运行自己的版本
+
+不用商店版也可以下载代码自己构建。需要 [Git](https://git-scm.com) 和 [Node.js](https://nodejs.org) 22.18 以上：
+
+```sh
+git clone https://github.com/qshen2022/tab-keeper.git
+cd tab-keeper
+npm install
+npm run build
+```
+
+然后打开 `chrome://extensions`，开启**开发者模式**，点**加载已解压的扩展程序**，选 `dist/extension`。两个版本不要同时开着。
 
 与 OpenAI 没有关联，也未获其背书。登录按钮上的 ChatGPT 标志属于 OpenAI，其余部分以 [MIT](LICENSE) 许可开源。
