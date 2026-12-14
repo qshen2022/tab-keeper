@@ -4,7 +4,7 @@ import { STYLE } from '../shared/grouping.ts';
 import type { Style } from '../shared/grouping.ts';
 import type { ErrorCode, Status } from '../shared/protocol.ts';
 
-export type Settings = { auto: boolean; model: string | null; excluded: string[]; welcomed: boolean; autoAsked: boolean; stayOpen: boolean } & Omit<Style, 'by'> & { by: Style['by'] | 'site' };
+export type Settings = { auto: boolean; model: string | null; excluded: string[]; welcomed: boolean; autoAsked: boolean; stayOpen: boolean; foldOthers: boolean } & Omit<Style, 'by'> & { by: Style['by'] | 'site' };
 export type GroupLook = { title: string; color: `${chrome.tabGroups.Color}`; collapsed: boolean };
 export type JobKind = 'organize' | 'split' | 'auto' | 'sign-in';
 export type Job = { kind: JobKind; windowId: number | null; at: number };
@@ -29,7 +29,7 @@ type Session = {
   assigned: Record<number, number>; considered: string[]; autoPausedUntil: number; autoLast: number; archiveChanged: number;
 };
 
-const LOCAL: Local = { settings: { auto: false, model: null, excluded: [], welcomed: false, autoAsked: false, stayOpen: false, ...STYLE }, own: [], left: [] };
+const LOCAL: Local = { settings: { auto: false, model: null, excluded: [], welcomed: false, autoAsked: false, stayOpen: false, foldOthers: true, ...STYLE }, own: [], left: [] };
 const SESSION: Session = { id: '', job: null, notice: null, undo: [], helper: { state: 'unknown', status: null }, assigned: {}, considered: [], autoPausedUntil: 0, autoLast: 0, archiveChanged: 0 };
 
 async function read<T extends object, K extends keyof T & string>(area: chrome.storage.StorageArea, defaults: T, key: K): Promise<T[K]> {

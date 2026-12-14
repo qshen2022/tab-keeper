@@ -114,6 +114,8 @@
   "shortcut_none": ["No keyboard shortcut is set.", "还没有快捷键。"],
   "shortcut_set": ["Set one", "去设置"],
   "shortcut_change": ["Change", "修改"],
+  "fold_title": ["Fold the groups you are not using", "自动折起没在用的组"],
+  "fold_text": ["When you switch to a tab, every other group in that window folds, including groups you made yourself.", "切到一个标签页时，这个窗口里的其他组都会折起，包括你自己建的组。"],
   "hide_title": ["Hide the side panel when not in use", "不用时自动收起侧边栏"],
   "hide_text": ["Closes when you click back on the page or open a tab from here. While grouping, it waits for the result.", "点回网页，或从这里点开一个标签页时收起。正在分组时，会等显示完结果再收。"],
   "excluded_title": ["Websites to leave out", "排除的网站"],

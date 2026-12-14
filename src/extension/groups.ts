@@ -32,6 +32,16 @@ async function whenCalm<T>(work: () => Promise<T>): Promise<T> {
   }
 }
 
+/** Folds every group except the one being read, also groups the person made. */
+export const foldOthers = (windowId: number) => edit(async () => {
+  for (const { id } of await chrome.tabGroups.query({ windowId, collapsed: false })) {
+    await whenCalm(async () => {
+      const [active] = await chrome.tabs.query({ windowId, active: true });   // asked each time: folding the group you are in would switch tabs
+      if (active && active.groupId !== id) await chrome.tabGroups.update(id, { collapsed: true });
+    });
+  }
+});
+
 // ---- Which groups are ours. Groups the person made are never changed. ----
 
 async function sessionId(): Promise<string> {

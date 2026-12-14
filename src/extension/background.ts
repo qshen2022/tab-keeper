@@ -1,7 +1,7 @@
 import { TabKeeperError } from '../shared/protocol.ts';
 import { forgetOldRestored } from './archive.ts';
 import { extraCopies, findDuplicates } from './duplicates.ts';
-import { clearUndone, groupChanged, markConsidered, mergeWindows, notConsidered, ownGroups, place, placeBySite, regroup, regroupBySite, sortable, sortableEverywhere, split, tabChangedGroup, undoArrange, undoMerge } from './groups.ts';
+import { clearUndone, foldOthers, groupChanged, markConsidered, mergeWindows, notConsidered, ownGroups, place, placeBySite, regroup, regroupBySite, sortable, sortableEverywhere, split, tabChangedGroup, undoArrange, undoMerge } from './groups.ts';
 import { callHelper } from './helper.ts';
 import type { Request } from './requests.ts';
 import { shelve, unshelve } from './shelf.ts';
@@ -14,6 +14,7 @@ const AUTO_QUIET_MS = 4000;       // wait until pages stop loading, so several n
 const AUTO_GAP_MS = 60_000;       // at most one question a minute, to go easy on the person's ChatGPT plan
 const AUTO_ALARM_MS = 30_000;     // Chrome's shortest alarm; it takes over if this worker was stopped in between
 const AUTO_PAUSE_MS = 30 * 60_000;
+const FOLD_AFTER_MS = 250;        // lets a click end first, so the tab does not slide away under the pointer
 
 const ask = queue();   // one question to the AI at a time
 let signingIn: AbortController | null = null;
@@ -221,6 +222,11 @@ chrome.tabs.onUpdated.addListener((id, change, tab) => {
   if (change.groupId !== undefined) void tabChangedGroup(id, change.groupId, tab.windowId);
 });
 chrome.tabGroups.onUpdated.addListener(g => void groupChanged(g));
+
+/** Only after a switch to another tab, so a group the person opens to look inside stays open until they pick something. */
+chrome.tabs.onActivated.addListener(({ windowId }) => void setTimeout(async () => {
+  if ((await local('settings')).foldOthers) await foldOthers(windowId).catch(() => {});   // the window may be gone, or a tab still being dragged
+}, FOLD_AFTER_MS));
 
 chrome.runtime.onInstalled.addListener(countDuplicates);
 chrome.runtime.onStartup.addListener(() => { countDuplicates(); void forgetOldRestored(); });

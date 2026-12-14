@@ -323,6 +323,7 @@ async function drawSettings(): Promise<void> {
   $<HTMLSelectElement>('size').value = settings.size;
   for (const id of ['language', 'size', 'rules', 'model']) $(id).closest<HTMLElement>('.field')!.hidden = settings.by === 'site';
   if (document.activeElement !== $('rules')) $<HTMLTextAreaElement>('rules').value = settings.rules;
+  $<HTMLInputElement>('fold').checked = settings.foldOthers;
   $<HTMLInputElement>('hide').checked = !settings.stayOpen;
   const keys = await shortcut();
   $('shortcut').replaceChildren(h('span', {}, keys || t('shortcut_none')), changeShortcut(t(keys ? 'shortcut_change' : 'shortcut_set')));
@@ -380,6 +381,7 @@ $('rules').onblur = () => void saveRules();
 let typing: ReturnType<typeof setTimeout> | undefined;
 const saveRules = () => save({ rules: $<HTMLTextAreaElement>('rules').value });
 $<HTMLInputElement>('auto').onchange = e => save({ auto: (e.target as HTMLInputElement).checked, autoAsked: true });
+$<HTMLInputElement>('fold').onchange = e => save({ foldOthers: (e.target as HTMLInputElement).checked });
 $<HTMLInputElement>('hide').onchange = e => save({ stayOpen: !(e.target as HTMLInputElement).checked });
 $<HTMLFormElement>('exclude').onsubmit = async e => {
   e.preventDefault();

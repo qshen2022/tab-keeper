@@ -226,6 +226,40 @@ try {
   await panel.bringToFront();
   step('places a new tab by itself; does not touch a tab taken out by hand; does not ask again when nothing is new');
 
+  // ---- Folding the groups that are not in use ----
+  const openGroups = () => sw.evaluate(async () => (await chrome.tabGroups.query({ collapsed: false })).map(g => g.title).sort());
+  const goTo = title => sw.evaluate(async title => { const [g] = await chrome.tabGroups.query({ title }); await chrome.tabs.update((await chrome.tabs.query({ groupId: g.id }))[0].id, { active: true }); }, title);
+  const foldAll = collapsed => sw.evaluate(async collapsed => { for (const g of await chrome.tabGroups.query({})) await chrome.tabGroups.update(g.id, { collapsed }); }, collapsed);
+  const pause = () => new Promise(r => setTimeout(r, 1000));
+  await foldAll(false);
+  assert.ok((await openGroups()).length > 3);
+  await goTo(rank);
+  await until('others folded', async () => (await openGroups()).join() === rank);
+  await goTo('My own');
+  await until('only the next one open', async () => (await openGroups()).join() === 'My own');
+  await sw.evaluate(async title => chrome.tabGroups.update((await chrome.tabGroups.query({ title }))[0].id, { collapsed: false }), rank);
+  await pause();
+  assert.deepEqual(await openGroups(), ['My own', rank].sort());   // opened by hand to look inside: stays open
+  await panel.bringToFront();   // a tab in no group
+  await until('all folded', async () => !(await openGroups()).length);
+  await panel.locator('#open-settings').click();
+  assert.ok(await panel.locator('#fold').isChecked());
+  await panel.locator('#fold').scrollIntoViewIfNeeded();
+  await shot('5b-fold-setting');
+  await panel.locator('#fold').uncheck();
+  await click('Back');
+  await foldAll(false);
+  const opened = await openGroups();
+  await goTo(rank);
+  await pause();
+  assert.deepEqual(await openGroups(), opened);
+  await panel.locator('#open-settings').click();
+  await panel.locator('#fold').check();
+  await click('Back');
+  await panel.bringToFront();
+  await until('all folded again', async () => !(await openGroups()).length);
+  step('switching to a tab folds every other group; a group opened by hand stays open; can be turned off');
+
   // ---- Failure changes nothing ----
   await open(['https://docs.google.com/document/d/another/edit'].map(u => (titles[u] = 'Another', u)));
   const calm = shape(await strip());
