@@ -3,6 +3,7 @@ import { checkAnswer, cleanText, LIMITS } from '../shared/grouping.ts';
 import type { Grouping, GroupingRequest, TabInput } from '../shared/grouping.ts';
 import { TabKeeperError } from '../shared/protocol.ts';
 import { callHelper } from './helper.ts';
+import { getGroup, newName, queryGroups } from './names.ts';
 import { editLocal, editSession, local, queue, session, setSession } from './state.ts';
 import type { GroupLook, Left, MadeBy, OwnGroup, Undo } from './state.ts';
 import { isExcluded, pageKey, shortSite, siteOf } from './urls.ts';
@@ -34,12 +35,25 @@ async function whenCalm<T>(work: () => Promise<T>): Promise<T> {
 
 /** Folds every group except the one being read, also groups the person made. */
 export const foldOthers = (windowId: number) => edit(async () => {
-  for (const { id } of await chrome.tabGroups.query({ windowId, collapsed: false })) {
+  for (const { id } of await queryGroups({ windowId, collapsed: false })) {
     await whenCalm(async () => {
       const [active] = await chrome.tabs.query({ windowId, active: true });   // asked each time: folding the group you are in would switch tabs
       if (active && active.groupId !== id) await chrome.tabGroups.update(id, { collapsed: true });
     });
   }
+});
+
+/** Puts the number of tabs after the name of every folded group, and takes it away when the group opens. */
+export const countTabs = () => edit(async () => {
+  const on = (await local('settings')).countTabs, before = await session('counted'), counted: Record<number, number> = {};
+  const sizes = Map.groupBy(await chrome.tabs.query({ windowType: 'normal' }), t => t.groupId);
+  for (const g of await chrome.tabGroups.query({})) {
+    const tabs = on && g.collapsed && !g.shared ? sizes.get(g.id)?.length ?? 0 : 0;   // other people see the name of a shared group
+    const title = newName(g.title, tabs, before[g.id]);
+    const done = title === null || await whenCalm(() => chrome.tabGroups.update(g.id, { title })).then(() => true, () => false);   // the group may be gone by now
+    if (done) counted[g.id] = tabs;
+  }
+  if (JSON.stringify(counted) !== JSON.stringify(before)) await setSession({ counted });
 });
 
 // ---- Which groups are ours. Groups the person made are never changed. ----
@@ -57,7 +71,7 @@ const recordOf = (g: chrome.tabGroups.TabGroup, own: OwnGroup[], now: string) =>
 
 /** Reading only: the panel draws again after every write, so it must never cause one. */
 async function ownIds(windowId: number, by?: MadeBy): Promise<Set<number>> {
-  const [now, own, live] = await Promise.all([session('id'), local('own'), chrome.tabGroups.query({ windowId })]);
+  const [now, own, live] = await Promise.all([session('id'), local('own'), queryGroups({ windowId })]);
   return new Set(live.filter(g => { const r = recordOf(g, own, now); return r && (!by || r.by === by); }).map(g => g.id));
 }
 export const hasGroupsBy = async (windowId: number, by: MadeBy) => (await ownIds(windowId, by)).size > 0;
@@ -65,7 +79,7 @@ export const hasGroupsBy = async (windowId: number, by: MadeBy) => (await ownIds
 /** Also updates the records of groups that Chrome restored, so they keep being recognised after a rename. */
 export async function ownGroups(windowId: number): Promise<(chrome.tabGroups.TabGroup & { by: MadeBy })[]> {
   const now = await sessionId();
-  const live = await chrome.tabGroups.query({ windowId });
+  const live = await queryGroups({ windowId });
   let mine: (chrome.tabGroups.TabGroup & { by: MadeBy })[] = [];
   await editLocal('own', own => {
     const records = new Map(live.flatMap(g => { const r = recordOf(g, own, now); return r ? [[r, g] as const] : []; }));
@@ -93,7 +107,7 @@ export async function makeGroup(windowId: number, tabIds: number[], look: Pick<G
 }
 
 async function nextColors(windowId: number): Promise<() => (typeof COLORS)[number]> {
-  const used = (await chrome.tabGroups.query({ windowId })).map(g => g.color as string);
+  const used = (await queryGroups({ windowId })).map(g => g.color as string);
   return () => {
     const count = (c: string) => used.filter(u => u === c).length;
     const color = COLORS.reduce((best, c) => count(c) < count(best) ? c : best);
@@ -266,7 +280,7 @@ export async function place(windowId: number, tabs: Tab[]): Promise<Outcome> {
 
 /** Splits one group into the separate tasks inside it. Returns null if it looks like a single task. */
 export async function split(groupId: number): Promise<Outcome | null> {
-  const group = await chrome.tabGroups.get(groupId);
+  const group = await getGroup(groupId);
   const { excluded } = await local('settings');
   const tabs = (await windowTabs(group.windowId)).filter(t => t.groupId === groupId && maySend(t, excluded)).slice(0, LIMITS.tabs);
   if (tabs.length < 3) return null;
@@ -305,7 +319,7 @@ async function apply(windowId: number, planned: Tab[], plan: Plan): Promise<Outc
     const was = before.get(t.id);
     return was && !t.pinned && t.groupId === was.groupId && siteOf(t.url) === siteOf(was.url);
   }).map(t => t.id));
-  const live = new Map((await chrome.tabGroups.query({ windowId })).map(g => [g.id, g]));
+  const live = new Map((await queryGroups({ windowId })).map(g => [g.id, g]));
   const existing = plan.existing.map(e => ({ ...e, ids: e.ids.filter(id => still.has(id)) })).filter(e => e.ids.length && live.has(e.groupId));
   const groups = plan.groups.map(g => ({ ...g, ids: g.ids.filter(id => still.has(id)) })).filter(g => g.ids.length > 1);
   const moving = [...existing, ...groups].flatMap(g => g.ids);
@@ -361,7 +375,7 @@ export async function undoArrange(step: Undo & { type: 'arrange' }): Promise<voi
   const regroup = Map.groupBy(back.filter(id => oldGroup.get(id) !== NO_GROUP), id => oldGroup.get(id)!);
   for (const [groupId, ids] of regroup) {
     const look = step.groups[groupId]!;
-    const alive = await chrome.tabGroups.get(groupId).then(g => g.windowId === windowId, () => false);
+    const alive = await getGroup(groupId).then(g => g.windowId === windowId, () => false);
     if (alive) await whenCalm(() => chrome.tabs.group({ groupId, tabIds: ids as [number, ...number[]] }));
     else await makeGroup(windowId, ids, look, (await local('own')).find(o => o.id === groupId)?.by ?? null);
   }

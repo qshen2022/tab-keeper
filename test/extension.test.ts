@@ -3,6 +3,7 @@ import fs from 'node:fs';
 import { test } from 'node:test';
 import { toBookmarks } from '../src/extension/archive.ts';
 import { extraCopies, findDuplicates, findSameTitle, whatDiffers } from '../src/extension/duplicates.ts';
+import { newName, plainName } from '../src/extension/names.ts';
 import { search } from '../src/extension/search.ts';
 import { canReopen, isExcluded, pageKey, parseSite, spellKeys } from '../src/extension/urls.ts';
 
@@ -98,4 +99,31 @@ test('every text exists in both languages with the same values, and every text u
   for (const name of used) assert.ok(texts[name], name);
   const codes = [...fs.readFileSync('src/shared/protocol.ts', 'utf8').matchAll(/\| '([a-z-]+)'/g)].map(m => m[1]!).filter(c => c !== 'cancelled');
   for (const c of [...codes, 'failed']) assert.ok(texts[`error_${c.replaceAll('-', '_')}`], c);
+});
+
+test('folded groups: the number of tabs after the name', () => {
+  const seven = newName('Trip', 7, undefined)!;
+  assert.equal(seven, 'Trip\u00a0(7)');
+  assert.equal(plainName(seven), 'Trip');
+  assert.equal(newName(seven, 7, 7), null);
+  assert.equal(newName(seven, 8, 7), 'Trip\u00a0(8)');
+  assert.equal(newName(seven, 0, 7), 'Trip');
+  assert.equal(newName('Journey', 7, 7), 'Journey\u00a0(7)');   // renamed while folded
+  assert.equal(plainName(`${seven} to Rome`), 'Trip to Rome');
+  assert.equal(plainName('Plan (2)'), 'Plan (2)');   // typed by the person
+  assert.equal(plainName(newName('', 3, undefined)!), '');
+});
+
+test('folded groups: two computers that share a group stop renaming it', () => {
+  for (const [a, b] of [[7, 0], [7, 6]] as const) {   // folded here and open there; folded on both, but one tab did not sync
+    let title = 'Trip', changes = 0;
+    const last: (number | undefined)[] = [undefined, undefined];
+    for (let i = 0; i < 20; i++) {
+      const next = newName(title, i % 2 ? b : a, last[i % 2]);
+      last[i % 2] = i % 2 ? b : a;
+      if (next !== null) { title = next; changes++; }
+    }
+    assert.ok(changes <= 3, String(changes));
+    assert.equal(plainName(title), 'Trip');
+  }
 });

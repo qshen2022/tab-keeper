@@ -5,6 +5,7 @@ import { deleteSet, listSets, toBookmarks, updateTabs } from './archive.ts';
 import type { SavedSet } from './archive.ts';
 import { extraCopies, findDuplicates, findSameTitle, whatDiffers } from './duplicates.ts';
 import { hasGroupsBy, sortableEverywhere } from './groups.ts';
+import { queryGroups } from './names.ts';
 import type { Request } from './requests.ts';
 import { search } from './search.ts';
 import { editLocal, local, session, t } from './state.ts';
@@ -280,7 +281,7 @@ async function draw(): Promise<void> {
   drawing = true;
   try {
     const query = $<HTMLInputElement>('query').value.trim();
-    const [allTabs, allGroups, saved] = await Promise.all([chrome.tabs.query({ windowType: 'normal' }), chrome.tabGroups.query({}), listSets()]);
+    const [allTabs, allGroups, saved] = await Promise.all([chrome.tabs.query({ windowType: 'normal' }), queryGroups({}), listSets()]);
     const tabs = allTabs as Tab[], groups = new Map(allGroups.map(g => [g.id, g]));
     const content = query ? searchResults(query, tabs, groups, saved) : view === 'open' ? await openView(tabs, groups) : savedView(saved);
     const focused = document.activeElement?.getAttribute('data-key');
@@ -324,6 +325,7 @@ async function drawSettings(): Promise<void> {
   for (const id of ['language', 'size', 'rules', 'model']) $(id).closest<HTMLElement>('.field')!.hidden = settings.by === 'site';
   if (document.activeElement !== $('rules')) $<HTMLTextAreaElement>('rules').value = settings.rules;
   $<HTMLInputElement>('fold').checked = settings.foldOthers;
+  $<HTMLInputElement>('count').checked = settings.countTabs;
   $<HTMLInputElement>('hide').checked = !settings.stayOpen;
   const keys = await shortcut();
   $('shortcut').replaceChildren(h('span', {}, keys || t('shortcut_none')), changeShortcut(t(keys ? 'shortcut_change' : 'shortcut_set')));
@@ -382,6 +384,7 @@ let typing: ReturnType<typeof setTimeout> | undefined;
 const saveRules = () => save({ rules: $<HTMLTextAreaElement>('rules').value });
 $<HTMLInputElement>('auto').onchange = e => save({ auto: (e.target as HTMLInputElement).checked, autoAsked: true });
 $<HTMLInputElement>('fold').onchange = e => save({ foldOthers: (e.target as HTMLInputElement).checked });
+$<HTMLInputElement>('count').onchange = e => save({ countTabs: (e.target as HTMLInputElement).checked });
 $<HTMLInputElement>('hide').onchange = e => save({ stayOpen: !(e.target as HTMLInputElement).checked });
 $<HTMLFormElement>('exclude').onsubmit = async e => {
   e.preventDefault();

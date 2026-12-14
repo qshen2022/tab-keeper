@@ -82,7 +82,7 @@ let { ctx, sw, id, panel } = await launch();
 
 const strip = () => sw.evaluate(async () => {
   const groups = new Map((await chrome.tabGroups.query({})).map(g => [g.id, g]));
-  return (await chrome.tabs.query({})).filter(t => !t.url.startsWith('chrome-extension:') && t.url !== 'about:blank').map(t => ({ id: t.id, url: t.url, title: t.title, pinned: t.pinned, group: groups.get(t.groupId)?.title ?? null, color: groups.get(t.groupId)?.color ?? null }));
+  return (await chrome.tabs.query({})).filter(t => !t.url.startsWith('chrome-extension:') && t.url !== 'about:blank').map(t => ({ id: t.id, url: t.url, title: t.title, pinned: t.pinned, group: groups.get(t.groupId)?.title.replace(/\u00a0\(\d+\)/, '') ?? null, color: groups.get(t.groupId)?.color ?? null }));
 });
 const until = async (what, test) => { for (let i = 0; i < 150; i++) { const v = await test(); if (v) return v; await new Promise(r => setTimeout(r, 100)); } throw new Error(`timed out: ${what}`); };
 let lastBad;
@@ -211,9 +211,9 @@ try {
   await new Promise(r => setTimeout(r, 1500));
   assert.equal(ai.seen.asks.length, asksBefore + 1);
   // The page being read goes into a folded group: that group opens. A second question waits until a minute has passed.
-  const rank = NAMES.search_rank, isFolded = () => sw.evaluate(async title => (await chrome.tabGroups.query({ title }))[0].collapsed, rank);
+  const rank = NAMES.search_rank, isFolded = () => sw.evaluate(async title => (await chrome.tabGroups.query({ title: `${title}*` }))[0].collapsed, rank);
   titles['https://new.example/ranking?2'] = 'Ranking offline eval notes';
-  await sw.evaluate(async title => chrome.tabGroups.update((await chrome.tabGroups.query({ title }))[0].id, { collapsed: true }), rank);
+  await sw.evaluate(async title => chrome.tabGroups.update((await chrome.tabGroups.query({ title: `${title}*` }))[0].id, { collapsed: true }), rank);
   assert.ok(await isFolded());
   const reading = await sw.evaluate(async windowId => (await chrome.tabs.create({ windowId, url: 'https://new.example/ranking?2' })).id, await panel.evaluate(async () => (await chrome.windows.getCurrent()).id));
   await new Promise(r => setTimeout(r, 6000));
@@ -227,8 +227,8 @@ try {
   step('places a new tab by itself; does not touch a tab taken out by hand; does not ask again when nothing is new');
 
   // ---- Folding the groups that are not in use ----
-  const openGroups = () => sw.evaluate(async () => (await chrome.tabGroups.query({ collapsed: false })).map(g => g.title).sort());
-  const goTo = title => sw.evaluate(async title => { const [g] = await chrome.tabGroups.query({ title }); await chrome.tabs.update((await chrome.tabs.query({ groupId: g.id }))[0].id, { active: true }); }, title);
+  const openGroups = () => sw.evaluate(async () => (await chrome.tabGroups.query({ collapsed: false })).map(g => g.title.replace(/\u00a0\(\d+\)/, '')).sort());
+  const goTo = title => sw.evaluate(async title => { const [g] = await chrome.tabGroups.query({ title: `${title}*` }); await chrome.tabs.update((await chrome.tabs.query({ groupId: g.id }))[0].id, { active: true }); }, title);
   const foldAll = collapsed => sw.evaluate(async collapsed => { for (const g of await chrome.tabGroups.query({})) await chrome.tabGroups.update(g.id, { collapsed }); }, collapsed);
   const pause = () => new Promise(r => setTimeout(r, 1000));
   await foldAll(false);
@@ -237,15 +237,31 @@ try {
   await until('others folded', async () => (await openGroups()).join() === rank);
   await goTo('My own');
   await until('only the next one open', async () => (await openGroups()).join() === 'My own');
-  await sw.evaluate(async title => chrome.tabGroups.update((await chrome.tabGroups.query({ title }))[0].id, { collapsed: false }), rank);
+  await sw.evaluate(async title => chrome.tabGroups.update((await chrome.tabGroups.query({ title: `${title}*` }))[0].id, { collapsed: false }), rank);
   await pause();
   assert.deepEqual(await openGroups(), ['My own', rank].sort());   // opened by hand to look inside: stays open
   await panel.bringToFront();   // a tab in no group
   await until('all folded', async () => !(await openGroups()).length);
+  // Folded groups show how many tabs they have; the panel, the search and the records keep the plain name.
+  const named = () => sw.evaluate(async () => Promise.all((await chrome.tabGroups.query({})).map(async g => [g.title, g.collapsed, (await chrome.tabs.query({ groupId: g.id })).length])));
+  const nbsp = '\u00a0', counted = async () => (await named()).every(([title, folded, n]) => folded ? title.endsWith(`${nbsp}(${n})`) && title.split(nbsp).length === 2 : !title.includes(nbsp));
+  await until('numbers shown', counted);
+  const [mine] = (await named()).filter(([title]) => title.startsWith('My own'));
+  assert.deepEqual(mine, [`My own${nbsp}(2)`, true, 2]);
+  const extra = await sw.evaluate(async () => { const [g] = await chrome.tabGroups.query({ title: 'My own*' }); const t = await chrome.tabs.create({ url: 'https://new.example/lone', active: false, windowId: g.windowId }); await chrome.tabs.group({ groupId: g.id, tabIds: t.id }); return t.id; });
+  await until('one more', async () => (await named()).some(([title]) => title === `My own${nbsp}(3)`));
+  await sw.evaluate(tab => chrome.tabs.remove(tab), extra);
+  await until('one less', async () => (await named()).some(([title]) => title === `My own${nbsp}(2)`));
+  assert.ok(!(await panel.locator('main').textContent()).includes(`${nbsp}(`));
+  assert.ok((await panel.evaluate(async () => (await chrome.storage.local.get('own')).own)).every(o => !o.title.includes(nbsp)));
   await panel.locator('#open-settings').click();
   assert.ok(await panel.locator('#fold').isChecked());
   await panel.locator('#fold').scrollIntoViewIfNeeded();
   await shot('5b-fold-setting');
+  await panel.locator('#count').uncheck();
+  await until('numbers gone', async () => (await named()).every(([title]) => !title.includes(nbsp)));
+  await panel.locator('#count').check();
+  await until('numbers back', counted);
   await panel.locator('#fold').uncheck();
   await click('Back');
   await foldAll(false);
@@ -258,7 +274,9 @@ try {
   await click('Back');
   await panel.bringToFront();
   await until('all folded again', async () => !(await openGroups()).length);
+  await until('numbers again', counted);
   step('switching to a tab folds every other group; a group opened by hand stays open; can be turned off');
+  step('a folded group shows its number of tabs, which follows along and goes away when it opens');
 
   // ---- Failure changes nothing ----
   await open(['https://docs.google.com/document/d/another/edit'].map(u => (titles[u] = 'Another', u)));
@@ -299,7 +317,7 @@ try {
   // ---- Several windows ----
   const layout = () => panel.evaluate(async () => {
     const groups = new Map((await chrome.tabGroups.query({})).map(g => [g.id, g]));
-    return (await chrome.windows.getAll({ populate: true })).map(w => w.tabs.filter(t => t.url !== 'chrome://newtab/').map(t => [t.url, t.pinned, groups.get(t.groupId)?.title ?? null, groups.get(t.groupId)?.color ?? null].join(' '))).map(w => w.sort()).sort((a, b) => b.length - a.length);
+    return (await chrome.windows.getAll({ populate: true })).map(w => w.tabs.filter(t => t.url !== 'chrome://newtab/').map(t => [t.url, t.pinned, groups.get(t.groupId)?.title.replace(/\u00a0\(\d+\)/, '') ?? null, groups.get(t.groupId)?.color ?? null].join(' '))).map(w => w.sort()).sort((a, b) => b.length - a.length);
   });
   const W = { rank: 'https://two.example/rank', pin: 'https://two.example/pin', mine1: 'https://two.example/mine1', mine2: 'https://two.example/mine2', odd: 'https://three.example/odd' };
   Object.assign(titles, { [W.rank]: 'Ranking offline eval notes', [W.pin]: 'Radio', [W.mine1]: 'Mine 1', [W.mine2]: 'Mine 2', [W.odd]: 'Odd one' });
@@ -311,7 +329,7 @@ try {
     const idOf = async url => (await all()).find(t => t.url === url).id;
     await chrome.tabs.update(await idOf(W.pin), { pinned: true });
     await chrome.tabGroups.update(await chrome.tabs.group({ tabIds: [await idOf(W.mine1), await idOf(W.mine2)], createProperties: { windowId: two.id } }), { title: 'Keep me', color: 'grey' });
-    await chrome.tabGroups.move((await chrome.tabGroups.query({ title: headphones }))[0].id, { windowId: two.id, index: -1 });
+    await chrome.tabGroups.move((await chrome.tabGroups.query({ title: `${headphones}*` }))[0].id, { windowId: two.id, index: -1 });
   }, [W, copy, NAMES.headphones]);
   const apart = await layout();
   assert.equal(apart.length, 3);
@@ -371,7 +389,7 @@ try {
   const again = new Set(ai.seen.asks.at(-1).tabs.map(t => t.title)), rest = await strip();
   assert.ok(rest.filter(t => t.group === NAMES.search_rank).every(t => again.has(t.title)) && !rest.filter(t => t.group === 'My own').some(t => again.has(t.title)));
   assert.equal(new Set(rest.filter(t => t.group).map(t => t.group)).size, rest.reduce((ids, t) => t.group ? ids.add(`${t.group} ${t.color}`) : ids, new Set()).size);   // no second group with the same name
-  const folded = await sw.evaluate(async () => (await chrome.tabGroups.query({})).filter(g => g.title !== 'My own' && g.title !== 'Keep me').map(g => g.collapsed));
+  const folded = await sw.evaluate(async () => (await chrome.tabGroups.query({})).filter(g => !/^(My own|Keep me)/.test(g.title)).map(g => g.collapsed));
   assert.ok(folded.length > 3 && folded.every(Boolean));
   // Choices in Settings: language, own rules, and grouping by website.
   assert.match(ai.seen.responses.at(-1).instructions, /always in English/);

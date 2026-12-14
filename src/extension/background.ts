@@ -1,8 +1,9 @@
 import { TabKeeperError } from '../shared/protocol.ts';
 import { forgetOldRestored } from './archive.ts';
 import { extraCopies, findDuplicates } from './duplicates.ts';
-import { clearUndone, foldOthers, groupChanged, markConsidered, mergeWindows, notConsidered, ownGroups, place, placeBySite, regroup, regroupBySite, sortable, sortableEverywhere, split, tabChangedGroup, undoArrange, undoMerge } from './groups.ts';
+import { clearUndone, countTabs, foldOthers, groupChanged, markConsidered, mergeWindows, notConsidered, ownGroups, place, placeBySite, regroup, regroupBySite, sortable, sortableEverywhere, split, tabChangedGroup, undoArrange, undoMerge } from './groups.ts';
 import { callHelper } from './helper.ts';
+import { plain } from './names.ts';
 import type { Request } from './requests.ts';
 import { shelve, unshelve } from './shelf.ts';
 import { editSession, local, queue, session, setSession, t } from './state.ts';
@@ -214,22 +215,30 @@ function countDuplicates(): void {
   }, 500);
 }
 
+let naming: ReturnType<typeof setTimeout> | undefined;
+function countSoon(): void {
+  clearTimeout(naming);
+  naming = setTimeout(() => void countTabs().catch(e => console.error('tab-keeper:', e)), 200);
+}
+chrome.tabs.onAttached.addListener(countSoon);
+chrome.storage.local.onChanged.addListener(change => { if (change.settings) countSoon(); });
+
 chrome.tabs.onCreated.addListener(() => { countDuplicates(); void expectNewTabs(); });
-chrome.tabs.onRemoved.addListener(countDuplicates);
+chrome.tabs.onRemoved.addListener(() => { countDuplicates(); countSoon(); });
 chrome.tabs.onUpdated.addListener((id, change, tab) => {
   if (change.url || change.pinned !== undefined) countDuplicates();
   if (change.status === 'complete') void expectNewTabs();
-  if (change.groupId !== undefined) void tabChangedGroup(id, change.groupId, tab.windowId);
+  if (change.groupId !== undefined) { void tabChangedGroup(id, change.groupId, tab.windowId); countSoon(); }
 });
-chrome.tabGroups.onUpdated.addListener(g => void groupChanged(g));
+chrome.tabGroups.onUpdated.addListener(g => { void groupChanged(plain(g)); countSoon(); });
 
 /** Only after a switch to another tab, so a group the person opens to look inside stays open until they pick something. */
 chrome.tabs.onActivated.addListener(({ windowId }) => void setTimeout(async () => {
   if ((await local('settings')).foldOthers) await foldOthers(windowId).catch(() => {});   // the window may be gone, or a tab still being dragged
 }, FOLD_AFTER_MS));
 
-chrome.runtime.onInstalled.addListener(countDuplicates);
-chrome.runtime.onStartup.addListener(() => { countDuplicates(); void forgetOldRestored(); });
+chrome.runtime.onInstalled.addListener(() => { countDuplicates(); countSoon(); });
+chrome.runtime.onStartup.addListener(() => { countDuplicates(); countSoon(); void forgetOldRestored(); });
 void chrome.sidePanel.setPanelBehavior({ openPanelOnActionClick: true });
 void chrome.action.setBadgeBackgroundColor({ color: '#5f6368' });
 void setSession({ job: null });   // a job cannot outlive the worker that ran it

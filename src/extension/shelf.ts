@@ -2,6 +2,7 @@
 import { getSet, saveSets, updateTabs } from './archive.ts';
 import type { SavedSet } from './archive.ts';
 import { edit, forgetAssigned, makeGroup, ownGroups, pushUndo } from './groups.ts';
+import { queryGroups } from './names.ts';
 import type { MadeBy } from './state.ts';
 import { canReopen } from './urls.ts';
 
@@ -14,7 +15,7 @@ export function shelve(windowId: number, tabIds: number[], step: { run?: string;
     const tabs = (await chrome.tabs.query({})).filter(t => asked.has(t.id!) && t.url && !t.pendingUrl && canReopen(t.url));
     if (!tabs.length) return { closed: 0, kept: tabIds.length };
 
-    const groups = new Map((await chrome.tabGroups.query({})).map(g => [g.id, g]));
+    const groups = new Map((await queryGroups({})).map(g => [g.id, g]));
     const own = new Map<number, MadeBy>();
     for (const id of new Set(tabs.map(t => t.windowId))) for (const g of await ownGroups(id)) own.set(g.id, g.by);
     const savedAs = new Map<number, string>(tabs.map(t => [t.id!, crypto.randomUUID()]));
@@ -59,7 +60,7 @@ export function unshelve(windowId: number, setId: string, only: string | null): 
     const look = set?.group;
     if (look && opened.size) {
       const ids = [...opened.values()] as [number, ...number[]];
-      const home = (await chrome.tabGroups.query({ windowId })).find(g => (g.title ?? '') === look.title && g.color === look.color);
+      const home = (await queryGroups({ windowId })).find(g => (g.title ?? '') === look.title && g.color === look.color);
       if (home) await chrome.tabs.group({ groupId: home.id, tabIds: ids });
       else if (!only) await makeGroup(windowId, ids, { title: look.title, color: look.color }, look.by);
     }

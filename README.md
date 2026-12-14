@@ -7,7 +7,7 @@ A Chrome extension for people with too many tabs.
 <img src="docs/panel.png" alt="The tab-keeper side panel with tabs sorted into named groups" width="300" align="right">
 
 - **Groups tabs by what you are doing**, such as one trip or one project, not by website. Uses your own ChatGPT plan. No API key.
-- **Brings all windows into one** and folds the groups. When you switch tabs, only the group you are in stays open. You can turn this off in Settings.
+- **Brings all windows into one** and folds the groups. When you switch tabs, only the group you are in stays open, and folded groups show how many tabs they have. You can turn both off in Settings.
 - **Closes duplicates**, saving them first. Two Gmail messages never count as the same page.
 - **Searches** open and saved tabs together.
 - **Saves before closing.** Save a group, close it, and open it again later.
