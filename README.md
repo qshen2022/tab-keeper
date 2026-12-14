@@ -20,17 +20,7 @@ One click on **Group** does all of this, and one undo puts it all back, includin
 
 Chrome 126 or later.
 
-<!-- store -->
-1. Get the code. You need [Git](https://git-scm.com) and [Node.js](https://nodejs.org) 22.18 or later:
-
-   ```sh
-   git clone https://github.com/qshen2022/tab-keeper.git
-   cd tab-keeper
-   npm install
-   npm run build
-   ```
-
-   Open `chrome://extensions`, turn on **Developer mode**, choose **Load unpacked**, and pick `dist/extension`.
+1. Add tab-keeper from the [Chrome Web Store](https://chromewebstore.google.com/detail/tab-keeper/mdklnpdkciekgaadhebdjmgnhndkfghc).
 2. Click the tab-keeper icon, or press Cmd+Shift+K (Ctrl+Shift+K on Windows). If another extension already uses that shortcut, choose a different one in `chrome://extensions/shortcuts`.
 3. To group by what you are doing, install [the helper](#the-helper) and sign in with ChatGPT. Everything else works without it.
 
@@ -76,6 +66,17 @@ Grouping by task sends tab titles, website names and group names to OpenAI. Full
 - Grouping by task needs macOS or Windows.
 
 ## Development
+
+To run your own copy instead of the one in the store, get the code. You need [Git](https://git-scm.com) and [Node.js](https://nodejs.org) 22.18 or later:
+
+```sh
+git clone https://github.com/qshen2022/tab-keeper.git
+cd tab-keeper
+npm install
+npm run build
+```
+
+Then open `chrome://extensions`, turn on **Developer mode**, choose **Load unpacked**, and pick `dist/extension`. Use one copy at a time.
 
 ```sh
 npm run setup    # install what is needed, build, and install the helper from this folder
